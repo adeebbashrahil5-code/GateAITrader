@@ -6,7 +6,7 @@ import requests
 DATA_FILE = os.path.join("data", "paper_portfolio.json")
 GATE_TICKER_URL = "https://" + "api.gateio.ws/api/v4/spot/tickers"
 
-INITIAL_BALANCE = 70.0      # رأس المال الوهمي الأساسي
+INITIAL_BALANCE = 150.0      # رأس المال الوهمي الأساسي
 MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
 FEE_RATE = 0.002            # عمولة المنصة 0.2%
 TAKE_PROFIT_PCT = 0.04      # نقطة تفعيل الوقف المتحرك (+4%)
