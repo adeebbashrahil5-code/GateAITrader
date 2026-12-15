@@ -1,27 +1,7 @@
 {
     "initial_balance": 70.0,
-    "usdt_balance": 25.0365,
+    "usdt_balance": 52.9866,
     "open_positions": {
-        "SPCXG_USDT": {
-            "entry_price": 146.94,
-            "amount_coins": 0.09508642983530692,
-            "invested_usdt": 14.0,
-            "take_profit": 152.8176,
-            "stop_loss": 144.00119999999998,
-            "entry_time": "2026-12-15 00:14:28",
-            "reason": "STRONG BULLISH (Score: 85.0/100)",
-            "highest_price": 149.35
-        },
-        "USDY_USDT": {
-            "entry_price": 1.1574,
-            "amount_coins": 12.071885260065665,
-            "invested_usdt": 14.0,
-            "take_profit": 1.203696,
-            "stop_loss": 1.134252,
-            "entry_time": "2026-12-15 01:16:05",
-            "reason": "STRONG BULLISH (Score: 85.0/100)",
-            "highest_price": 1.1579
-        },
         "EVAA_USDT": {
             "entry_price": 0.5314,
             "highest_price": 0.5314,
@@ -194,7 +174,31 @@
             "entry_time": "2026-12-15 13:24:26",
             "exit_time": "2026-12-15 15:10:50",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "SPCXG_USDT",
+            "entry_price": 146.94,
+            "exit_price": 147.79,
+            "invested_usdt": 14.0,
+            "returned_usdt": 14.0247,
+            "profit_usdt": 0.0247,
+            "profit_pct": 0.18,
+            "entry_time": "2026-12-15 00:14:28",
+            "exit_time": "2026-12-15 16:00:26",
+            "reason": "TIME STOP (STAGNANT)"
+        },
+        {
+            "pair": "USDY_USDT",
+            "entry_price": 1.1574,
+            "exit_price": 1.1579,
+            "invested_usdt": 14.0,
+            "returned_usdt": 13.9501,
+            "profit_usdt": -0.0499,
+            "profit_pct": -0.36,
+            "entry_time": "2026-12-15 01:16:05",
+            "exit_time": "2026-12-15 16:00:26",
+            "reason": "TIME STOP (STAGNANT)"
         }
     ],
-    "saved_profits": 2.47
+    "saved_profits": 2.4947
 }
