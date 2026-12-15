@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 import requests
 
 DATA_FILE = os.path.join("data", "paper_portfolio.json")
@@ -11,6 +11,7 @@ MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كح
 FEE_RATE = 0.002            # عمولة المنصة 0.2%
 TAKE_PROFIT_PCT = 0.04      # جني ربح تلقائي عند +4%
 STOP_LOSS_PCT = 0.02        # وقف خسارة تلقائي عند -2%
+COOLDOWN_HOURS = 4          # منع إعادة شراء نفس العملة قبل مرور 4 ساعات من بيعها
 
 class PaperTrader:
     def __init__(self):
@@ -50,15 +51,32 @@ class PaperTrader:
             print("Error fetching live prices:", e)
             return {}
 
+    def is_in_cooldown(self, pair):
+        """يفحص هل تم بيع هذه العملة خلال آخر 4 ساعات لمنع مطاردتها"""
+        now = datetime.now()
+        for trade in reversed(self.portfolio["trade_history"]):
+            if trade.get("pair") == pair:
+                try:
+                    exit_dt = datetime.strptime(trade["exit_time"], "%Y-%m-%d %H:%M:%S")
+                    if now - exit_dt < timedelta(hours=COOLDOWN_HOURS):
+                        return True
+                except Exception:
+                    pass
+                break
+        return False
+
     def buy(self, pair, price, reason="AI Signal"):
         if pair in self.portfolio["open_positions"]:
+            return False
+
+        if self.is_in_cooldown(pair):
+            print(f"[COOLDOWN] Skipping {pair} (traded within last {COOLDOWN_HOURS}h).")
             return False
 
         open_count = len(self.portfolio["open_positions"])
         if open_count >= MAX_OPEN_TRADES:
             return False
 
-        # تقسيم الرصيد المخصص للتداول فقط على المقاعد الفارغة (بدون لمس خزينة الأرباح)
         remaining_slots = MAX_OPEN_TRADES - open_count
         trade_amount = round(self.portfolio["usdt_balance"] / remaining_slots, 2)
 
@@ -118,7 +136,6 @@ class PaperTrader:
         profit_usdt = net_usdt - pos["invested_usdt"]
         profit_pct = (profit_usdt / pos["invested_usdt"]) * 100
 
-        # إخراج أي ربح صافي على جنب في الخزينة المعزولة وعدم لمسه للتداول
         if profit_usdt > 0:
             self.portfolio["saved_profits"] = round(self.portfolio["saved_profits"] + profit_usdt, 4)
             self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] + pos["invested_usdt"], 4)
@@ -155,7 +172,7 @@ class PaperTrader:
         print("========================================")
         print(f"Available Cash (Trading) : {self.portfolio['usdt_balance']:.2f} USDT")
         print(f"Open Positions Value     : {open_val:.2f} USDT")
-        print(f"Saved Profits (Vault)    : {saved_profits:.2f} USDT  <-- معزول تماماً")
+        print(f"Saved Profits (Vault)    : {saved_profits:.2f} USDT")
         print(f"Total Portfolio Value    : {total_eq:.2f} USDT ({total_pnl:+.2f} USDT)")
         print(f"Open Trades              : {len(self.portfolio['open_positions'])} / {MAX_OPEN_TRADES}")
         print(f"Closed Trades            : {len(self.portfolio['trade_history'])}")
