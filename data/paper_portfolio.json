@@ -1,7 +1,19 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 145.0459,
-    "open_positions": {},
+    "usdt_balance": 116.0359,
+    "open_positions": {
+        "STRK_USDT": {
+            "entry_price": 0.04421,
+            "highest_price": 0.04421,
+            "amount_coins": 654.8740104048859,
+            "invested_usdt": 29.01,
+            "take_profit": 0.0459784,
+            "stop_loss": 0.04310475,
+            "trailing_active": false,
+            "entry_time": "2026-12-15 18:11:56",
+            "reason": "AI:62.0% | Score:78.6/100"
+        }
+    },
     "trade_history": [
         {
             "pair": "EDEN_USDT",
