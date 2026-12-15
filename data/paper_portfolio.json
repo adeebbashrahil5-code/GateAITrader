@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 29.0059,
+    "usdt_balance": -0.0041,
     "open_positions": {
         "STRK_USDT": {
             "entry_price": 0.04421,
@@ -37,14 +37,25 @@
         },
         "EVAA_USDT": {
             "entry_price": 0.5279,
-            "highest_price": 0.5374,
+            "highest_price": 0.5397,
             "amount_coins": 54.84368251562796,
             "invested_usdt": 29.01,
             "take_profit": 0.5490160000000001,
-            "stop_loss": 0.5147025000000001,
+            "stop_loss": 0.5305395,
             "trailing_active": false,
             "entry_time": "2026-12-15 20:56:16",
             "reason": "AI:63.1% | Score:73.9/100"
+        },
+        "LIT_USDT": {
+            "entry_price": 2.198,
+            "highest_price": 2.198,
+            "amount_coins": 13.17196542311192,
+            "invested_usdt": 29.01,
+            "take_profit": 2.28592,
+            "stop_loss": 2.14305,
+            "trailing_active": false,
+            "entry_time": "2026-12-15 23:15:53",
+            "reason": "AI:61.1% | Score:78.3/100"
         }
     },
     "trade_history": [
