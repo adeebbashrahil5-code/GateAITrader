@@ -51,7 +51,7 @@ def run_bot_cycle(trader):
                 print(f" -> {pair} | Tech: {coin['tech_score']} | AI Prob: {ai_prob}% | Fund: {fund_score} | Final: {final_score}/100")
 
                 # يشترط موافقة الذكاء الاصطناعي (احتمال >= 55%) وتقييم نهائي >= 65
-                if ai_prob >= 55.0 and final_score >= 65.0:
+                if ai_prob >= 60.0 and final_score >= 65.0:
                     reason = f"AI:{ai_prob}% | Score:{final_score}/100"
                     trader.buy(pair, coin["price"], reason=reason)
                 else:
