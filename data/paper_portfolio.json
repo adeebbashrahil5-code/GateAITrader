@@ -4,7 +4,7 @@
     "open_positions": {
         "STRK_USDT": {
             "entry_price": 0.04421,
-            "highest_price": 0.04421,
+            "highest_price": 0.04477,
             "amount_coins": 654.8740104048859,
             "invested_usdt": 29.01,
             "take_profit": 0.0459784,
