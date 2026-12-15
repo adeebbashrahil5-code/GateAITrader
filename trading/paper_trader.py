@@ -1,0 +1,162 @@
+import json
+import os
+from datetime import datetime
+import requests
+
+DATA_FILE = os.path.join("data", "paper_portfolio.json")
+GATE_TICKER_URL = "https://" + "api.gateio.ws/api/v4/spot/tickers"
+
+INITIAL_BALANCE = 70.0      # رأس المال الوهمي الأساسي
+MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
+FEE_RATE = 0.002            # عمولة المنصة 0.2%
+TAKE_PROFIT_PCT = 0.04      # جني ربح تلقائي عند +4%
+STOP_LOSS_PCT = 0.02        # وقف خسارة تلقائي عند -2%
+
+class PaperTrader:
+    def __init__(self):
+        os.makedirs("data", exist_ok=True)
+        self.portfolio = self.load_portfolio()
+
+    def load_portfolio(self):
+        if os.path.exists(DATA_FILE):
+            with open(DATA_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if "saved_profits" not in data:
+                    data["saved_profits"] = 0.0
+                    self.save_portfolio(data)
+                return data
+        initial_data = {
+            "initial_balance": INITIAL_BALANCE,
+            "usdt_balance": INITIAL_BALANCE,
+            "saved_profits": 0.0,
+            "open_positions": {},
+            "trade_history": []
+        }
+        self.save_portfolio(initial_data)
+        return initial_data
+
+    def save_portfolio(self, data=None):
+        if data is None:
+            data = self.portfolio
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=4, ensure_ascii=False)
+
+    def get_live_prices(self):
+        try:
+            res = requests.get(GATE_TICKER_URL, timeout=15)
+            res.raise_for_status()
+            return {item["currency_pair"]: float(item["last"]) for item in res.json()}
+        except Exception as e:
+            print("Error fetching live prices:", e)
+            return {}
+
+    def buy(self, pair, price, reason="AI Signal"):
+        if pair in self.portfolio["open_positions"]:
+            return False
+
+        open_count = len(self.portfolio["open_positions"])
+        if open_count >= MAX_OPEN_TRADES:
+            return False
+
+        # تقسيم الرصيد المخصص للتداول فقط على المقاعد الفارغة (بدون لمس خزينة الأرباح)
+        remaining_slots = MAX_OPEN_TRADES - open_count
+        trade_amount = round(self.portfolio["usdt_balance"] / remaining_slots, 2)
+
+        if trade_amount < 5.0:
+            return False
+
+        fee = trade_amount * FEE_RATE
+        net_usdt = trade_amount - fee
+        coins_bought = net_usdt / price
+
+        self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] - trade_amount, 4)
+        self.portfolio["open_positions"][pair] = {
+            "entry_price": price,
+            "amount_coins": coins_bought,
+            "invested_usdt": trade_amount,
+            "take_profit": price * (1 + TAKE_PROFIT_PCT),
+            "stop_loss": price * (1 - STOP_LOSS_PCT),
+            "entry_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "reason": reason
+        }
+        self.save_portfolio()
+        print(f"[BUY] {pair} @ {price} | Amount: {trade_amount} USDT | {reason}")
+        return True
+
+    def check_positions(self):
+        if not self.portfolio["open_positions"]:
+            print("No open positions currently.")
+            return
+
+        prices = self.get_live_prices()
+        if not prices:
+            return
+
+        to_close = []
+        for pair, pos in self.portfolio["open_positions"].items():
+            curr = prices.get(pair)
+            if not curr:
+                continue
+            pnl_pct = ((curr - pos["entry_price"]) / pos["entry_price"]) * 100
+
+            if curr >= pos["take_profit"]:
+                to_close.append((pair, curr, "TAKE PROFIT"))
+            elif curr <= pos["stop_loss"]:
+                to_close.append((pair, curr, "STOP LOSS"))
+            else:
+                print(f"[HOLD] {pair} | Entry: {pos['entry_price']} | Current: {curr} | PnL: {pnl_pct:+.2f}%")
+
+        for pair, close_price, reason in to_close:
+            self.sell(pair, close_price, reason)
+
+    def sell(self, pair, price, reason):
+        pos = self.portfolio["open_positions"].pop(pair, None)
+        if not pos:
+            return
+        gross_usdt = pos["amount_coins"] * price
+        net_usdt = gross_usdt * (1 - FEE_RATE)
+        profit_usdt = net_usdt - pos["invested_usdt"]
+        profit_pct = (profit_usdt / pos["invested_usdt"]) * 100
+
+        # إخراج أي ربح صافي على جنب في الخزينة المعزولة وعدم لمسه للتداول
+        if profit_usdt > 0:
+            self.portfolio["saved_profits"] = round(self.portfolio["saved_profits"] + profit_usdt, 4)
+            self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] + pos["invested_usdt"], 4)
+        else:
+            self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] + net_usdt, 4)
+
+        self.portfolio["trade_history"].append({
+            "pair": pair,
+            "entry_price": pos["entry_price"],
+            "exit_price": price,
+            "invested_usdt": pos["invested_usdt"],
+            "returned_usdt": round(net_usdt, 4),
+            "profit_usdt": round(profit_usdt, 4),
+            "profit_pct": round(profit_pct, 2),
+            "entry_time": pos["entry_time"],
+            "exit_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "reason": reason
+        })
+        self.save_portfolio()
+        print(f"[SELL] {pair} @ {price} | {reason} | Net Profit: {profit_usdt:+.2f} USDT ({profit_pct:+.2f}%)")
+
+    def print_summary(self):
+        prices = self.get_live_prices()
+        open_val = sum(
+            pos["amount_coins"] * prices.get(pair, pos["entry_price"])
+            for pair, pos in self.portfolio["open_positions"].items()
+        )
+        saved_profits = self.portfolio.get("saved_profits", 0.0)
+        total_eq = self.portfolio["usdt_balance"] + open_val + saved_profits
+        total_pnl = total_eq - self.portfolio["initial_balance"]
+
+        print("\n========================================")
+        print(" PAPER TRADING PORTFOLIO SUMMARY")
+        print("========================================")
+        print(f"Available Cash (Trading) : {self.portfolio['usdt_balance']:.2f} USDT")
+        print(f"Open Positions Value     : {open_val:.2f} USDT")
+        print(f"Saved Profits (Vault)    : {saved_profits:.2f} USDT  <-- معزول تماماً")
+        print(f"Total Portfolio Value    : {total_eq:.2f} USDT ({total_pnl:+.2f} USDT)")
+        print(f"Open Trades              : {len(self.portfolio['open_positions'])} / {MAX_OPEN_TRADES}")
+        print(f"Closed Trades            : {len(self.portfolio['trade_history'])}")
+        print("========================================\n")

@@ -1,0 +1,5 @@
+requests
+pycoingecko
+scikit-learn
+pandas
+numpy

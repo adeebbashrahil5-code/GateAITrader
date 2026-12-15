@@ -1,0 +1,94 @@
+{
+    "initial_balance": 70.0,
+    "usdt_balance": 0.0028,
+    "open_positions": {
+        "LTC_USDT": {
+            "entry_price": 40.08,
+            "amount_coins": 0.34860279441117764,
+            "invested_usdt": 14.0,
+            "take_profit": 41.6832,
+            "stop_loss": 39.2784,
+            "entry_time": "2026-12-15 00:14:14",
+            "reason": "STRONG BULLISH (Score: 85.0/100)"
+        },
+        "SKYAI_USDT": {
+            "entry_price": 0.05585,
+            "amount_coins": 250.17009847806625,
+            "invested_usdt": 14.0,
+            "take_profit": 0.058084,
+            "stop_loss": 0.054733,
+            "entry_time": "2026-12-15 00:14:25",
+            "reason": "STRONG BULLISH (Score: 85.0/100)"
+        },
+        "SPCXG_USDT": {
+            "entry_price": 146.94,
+            "amount_coins": 0.09508642983530692,
+            "invested_usdt": 14.0,
+            "take_profit": 152.8176,
+            "stop_loss": 144.00119999999998,
+            "entry_time": "2026-12-15 00:14:28",
+            "reason": "STRONG BULLISH (Score: 85.0/100)"
+        },
+        "USDY_USDT": {
+            "entry_price": 1.1574,
+            "amount_coins": 12.071885260065665,
+            "invested_usdt": 14.0,
+            "take_profit": 1.203696,
+            "stop_loss": 1.134252,
+            "entry_time": "2026-12-15 01:16:05",
+            "reason": "STRONG BULLISH (Score: 85.0/100)"
+        },
+        "STRK_USDT": {
+            "entry_price": 0.03967,
+            "amount_coins": 345.1615830602471,
+            "invested_usdt": 13.72,
+            "take_profit": 0.041256799999999996,
+            "stop_loss": 0.0388766,
+            "entry_time": "2026-12-15 05:55:34",
+            "reason": "AI:72.1% | Score:71.6/100"
+        }
+    },
+    "trade_history": [
+        {
+            "pair": "EDEN_USDT",
+            "entry_price": 0.16809,
+            "exit_price": 0.18693,
+            "profit_usdt": 1.5069,
+            "profit_pct": 10.76,
+            "entry_time": "2026-12-15 00:14:34",
+            "exit_time": "2026-12-15 01:15:03",
+            "reason": "TAKE PROFIT 🎯"
+        },
+        {
+            "pair": "STRK_USDT",
+            "entry_price": 0.04055,
+            "exit_price": 0.0423,
+            "profit_usdt": 0.5458,
+            "profit_pct": 3.9,
+            "entry_time": "2026-12-15 00:14:20",
+            "exit_time": "2026-12-15 02:53:24",
+            "reason": "TAKE PROFIT"
+        },
+        {
+            "pair": "STRK_USDT",
+            "entry_price": 0.04148,
+            "exit_price": 0.03948,
+            "profit_usdt": -0.7283,
+            "profit_pct": -5.2,
+            "entry_time": "2026-12-15 02:54:15",
+            "exit_time": "2026-12-15 04:46:04",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "STRK_USDT",
+            "entry_price": 0.04281,
+            "exit_price": 0.03974,
+            "profit_usdt": -1.0559,
+            "profit_pct": -7.54,
+            "entry_time": "2026-12-15 04:46:51",
+            "exit_time": "2026-12-15 05:01:56",
+            "reason": "STOP LOSS"
+        }
+    ],
+    "saved_profits": 0.5458340024660888
+}
