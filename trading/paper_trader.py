@@ -9,8 +9,10 @@ GATE_TICKER_URL = "https://" + "api.gateio.ws/api/v4/spot/tickers"
 INITIAL_BALANCE = 70.0      # رأس المال الوهمي الأساسي
 MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
 FEE_RATE = 0.002            # عمولة المنصة 0.2%
-TAKE_PROFIT_PCT = 0.04      # جني ربح تلقائي عند +4%
-STOP_LOSS_PCT = 0.02        # وقف خسارة تلقائي عند -2%
+TAKE_PROFIT_PCT = 0.04      # نقطة تفعيل الوقف المتحرك (+4%)
+STOP_LOSS_PCT = 0.025       # وقف خسارة مرن (-2.5%) لتجنب التذبذب
+TRAILING_DROP_PCT = 0.015   # يبيع إذا ارتد السعر 1.5% من أعلى قمة بعد تفعيل الربح
+BREAKEVEN_TRIGGER = 0.02    # يرفع وقف الخسارة لنقطة الدخول بمجرد وصول الربح إلى +2%
 COOLDOWN_HOURS = 4          # منع إعادة شراء نفس العملة قبل مرور 4 ساعات من بيعها
 
 class PaperTrader:
@@ -52,7 +54,6 @@ class PaperTrader:
             return {}
 
     def is_in_cooldown(self, pair):
-        """يفحص هل تم بيع هذه العملة خلال آخر 4 ساعات لمنع مطاردتها"""
         now = datetime.now()
         for trade in reversed(self.portfolio["trade_history"]):
             if trade.get("pair") == pair:
@@ -90,10 +91,12 @@ class PaperTrader:
         self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] - trade_amount, 4)
         self.portfolio["open_positions"][pair] = {
             "entry_price": price,
+            "highest_price": price,
             "amount_coins": coins_bought,
             "invested_usdt": trade_amount,
             "take_profit": price * (1 + TAKE_PROFIT_PCT),
             "stop_loss": price * (1 - STOP_LOSS_PCT),
+            "trailing_active": False,
             "entry_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "reason": reason
         }
@@ -111,18 +114,52 @@ class PaperTrader:
             return
 
         to_close = []
+        updated = False
+
         for pair, pos in self.portfolio["open_positions"].items():
             curr = prices.get(pair)
             if not curr:
                 continue
-            pnl_pct = ((curr - pos["entry_price"]) / pos["entry_price"]) * 100
 
-            if curr >= pos["take_profit"]:
-                to_close.append((pair, curr, "TAKE PROFIT"))
-            elif curr <= pos["stop_loss"]:
-                to_close.append((pair, curr, "STOP LOSS"))
+            entry = pos["entry_price"]
+            highest = pos.get("highest_price", entry)
+            pnl_pct = ((curr - entry) / entry) * 100
+
+            # تحديث أعلى قمة وصل لها السعر
+            if curr > highest:
+                pos["highest_price"] = curr
+                highest = curr
+                updated = True
+
+            # 1. حماية التعادل: إذا ربحنا +2%، ارفع وقف الخسارة لنقطة الدخول +0.5% لتغطية العمولة
+            if pnl_pct >= (BREAKEVEN_TRIGGER * 100) and pos["stop_loss"] < entry * 1.005:
+                pos["stop_loss"] = round(entry * 1.005, 8)
+                updated = True
+                print(f"[SAFE] {pair} moved Stop Loss to Break-Even (+0.5%)")
+
+            # 2. تفعيل الوقف المتحرك إذا وصل الربح إلى +4%
+            if curr >= pos["take_profit"] and not pos.get("trailing_active", False):
+                pos["trailing_active"] = True
+                updated = True
+                print(f"[TRAILING ON] {pair} reached +4%! Trailing stop activated.")
+
+            # 3. تحديث وقف الخسارة المتحرك ليتبع القمة بفارق 1.5%
+            if pos.get("trailing_active", False):
+                trailing_stop = highest * (1 - TRAILING_DROP_PCT)
+                if trailing_stop > pos["stop_loss"]:
+                    pos["stop_loss"] = round(trailing_stop, 8)
+                    updated = True
+
+            # التحقق من شروط الإغلاق
+            if curr <= pos["stop_loss"]:
+                reason = "TRAILING PROFIT" if pos.get("trailing_active", False) or curr > entry else "STOP LOSS"
+                to_close.append((pair, curr, reason))
             else:
-                print(f"[HOLD] {pair} | Entry: {pos['entry_price']} | Current: {curr} | PnL: {pnl_pct:+.2f}%")
+                mode = "TRAILING" if pos.get("trailing_active", False) else "HOLD"
+                print(f"[{mode}] {pair} | Entry: {entry} | Current: {curr} | PnL: {pnl_pct:+.2f}% | SL: {pos['stop_loss']}")
+
+        if updated:
+            self.save_portfolio()
 
         for pair, close_price, reason in to_close:
             self.sell(pair, close_price, reason)
