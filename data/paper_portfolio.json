@@ -1,6 +1,6 @@
 {
     "initial_balance": 70.0,
-    "usdt_balance": 13.4732,
+    "usdt_balance": 39.3133,
     "open_positions": {
         "SPCXG_USDT": {
             "entry_price": 146.94,
@@ -19,24 +19,6 @@
             "stop_loss": 1.134252,
             "entry_time": "2026-12-15 01:16:05",
             "reason": "STRONG BULLISH (Score: 85.0/100)"
-        },
-        "BR_USDT": {
-            "entry_price": 0.35921,
-            "amount_coins": 35.951449013112104,
-            "invested_usdt": 12.94,
-            "take_profit": 0.3735784,
-            "stop_loss": 0.35202579999999994,
-            "entry_time": "2026-12-15 04:25:57",
-            "reason": "AI:69.7% | Score:80.9/100"
-        },
-        "EDEN_USDT": {
-            "entry_price": 0.16081,
-            "amount_coins": 83.65798146881413,
-            "invested_usdt": 13.48,
-            "take_profit": 0.1672424,
-            "stop_loss": 0.1575938,
-            "entry_time": "2026-12-15 06:12:00",
-            "reason": "AI:86.8% | Score:78.5/100"
         }
     },
     "trade_history": [
@@ -115,7 +97,31 @@
             "entry_time": "2026-12-15 05:55:34",
             "exit_time": "2026-12-15 06:11:30",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "BR_USDT",
+            "entry_price": 0.35921,
+            "exit_price": 0.38513,
+            "invested_usdt": 12.94,
+            "returned_usdt": 13.8183,
+            "profit_usdt": 0.8783,
+            "profit_pct": 6.79,
+            "entry_time": "2026-12-15 04:25:57",
+            "exit_time": "2026-12-15 08:19:37",
+            "reason": "TAKE PROFIT"
+        },
+        {
+            "pair": "EDEN_USDT",
+            "entry_price": 0.16081,
+            "exit_price": 0.15451,
+            "invested_usdt": 13.48,
+            "returned_usdt": 12.9001,
+            "profit_usdt": -0.5799,
+            "profit_pct": -4.3,
+            "entry_time": "2026-12-15 06:12:00",
+            "exit_time": "2026-12-15 08:19:37",
+            "reason": "STOP LOSS"
         }
     ],
-    "saved_profits": 0.5458340024660888
+    "saved_profits": 1.4241
 }
