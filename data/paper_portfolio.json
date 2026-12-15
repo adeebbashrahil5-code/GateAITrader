@@ -1,6 +1,6 @@
 {
     "initial_balance": 70.0,
-    "usdt_balance": 26.2133,
+    "usdt_balance": 13.1033,
     "open_positions": {
         "SPCXG_USDT": {
             "entry_price": 146.94,
@@ -28,6 +28,15 @@
             "stop_loss": 1.1161318,
             "entry_time": "2026-12-15 10:17:43",
             "reason": "AI:91.4% | Score:79.9/100"
+        },
+        "STRK_USDT": {
+            "entry_price": 0.04197,
+            "amount_coins": 311.7412437455325,
+            "invested_usdt": 13.11,
+            "take_profit": 0.0436488,
+            "stop_loss": 0.041130599999999996,
+            "entry_time": "2026-12-15 11:57:08",
+            "reason": "AI:69.0% | Score:80.7/100"
         }
     },
     "trade_history": [
