@@ -1,0 +1,35 @@
+name: GateAI Paper Trader
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run one bot cycle
+        run: python -c "from main import run_bot_cycle; from trading.paper_trader import PaperTrader; run_bot_cycle(PaperTrader())"
+
+      - name: Save updated portfolio
+        run: |
+          git config --local user.email "bot@gateaitrader.local"
+          git config --local user.name "GateAI Bot"
+          git add data/paper_portfolio.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update paper portfolio"
+          git push
