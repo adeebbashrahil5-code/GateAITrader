@@ -10,10 +10,11 @@ INITIAL_BALANCE = 70.0      # رأس المال الوهمي الأساسي
 MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
 FEE_RATE = 0.002            # عمولة المنصة 0.2%
 TAKE_PROFIT_PCT = 0.04      # نقطة تفعيل الوقف المتحرك (+4%)
-STOP_LOSS_PCT = 0.025       # وقف خسارة مرن (-2.5%) لتجنب التذبذب
+STOP_LOSS_PCT = 0.025       # وقف خسارة مرن (-2.5%)
 TRAILING_DROP_PCT = 0.015   # يبيع إذا ارتد السعر 1.5% من أعلى قمة بعد تفعيل الربح
 BREAKEVEN_TRIGGER = 0.02    # يرفع وقف الخسارة لنقطة الدخول بمجرد وصول الربح إلى +2%
 COOLDOWN_HOURS = 4          # منع إعادة شراء نفس العملة قبل مرور 4 ساعات من بيعها
+MAX_STAGNANT_HOURS = 12     # إغلاق الصفقة الراكدة تلقائياً بعد 12 ساعة لتحرير رأس المال
 
 class PaperTrader:
     def __init__(self):
@@ -115,6 +116,7 @@ class PaperTrader:
 
         to_close = []
         updated = False
+        now = datetime.now()
 
         for pair, pos in self.portfolio["open_positions"].items():
             curr = prices.get(pair)
@@ -125,35 +127,44 @@ class PaperTrader:
             highest = pos.get("highest_price", entry)
             pnl_pct = ((curr - entry) / entry) * 100
 
-            # تحديث أعلى قمة وصل لها السعر
             if curr > highest:
                 pos["highest_price"] = curr
                 highest = curr
                 updated = True
 
-            # 1. حماية التعادل: إذا ربحنا +2%، ارفع وقف الخسارة لنقطة الدخول +0.5% لتغطية العمولة
+            # 1. حماية التعادل عند +2%
             if pnl_pct >= (BREAKEVEN_TRIGGER * 100) and pos["stop_loss"] < entry * 1.005:
                 pos["stop_loss"] = round(entry * 1.005, 8)
                 updated = True
                 print(f"[SAFE] {pair} moved Stop Loss to Break-Even (+0.5%)")
 
-            # 2. تفعيل الوقف المتحرك إذا وصل الربح إلى +4%
+            # 2. تفعيل الوقف المتحرك عند +4%
             if curr >= pos["take_profit"] and not pos.get("trailing_active", False):
                 pos["trailing_active"] = True
                 updated = True
                 print(f"[TRAILING ON] {pair} reached +4%! Trailing stop activated.")
 
-            # 3. تحديث وقف الخسارة المتحرك ليتبع القمة بفارق 1.5%
+            # 3. تحديث الوقف المتحرك
             if pos.get("trailing_active", False):
                 trailing_stop = highest * (1 - TRAILING_DROP_PCT)
                 if trailing_stop > pos["stop_loss"]:
                     pos["stop_loss"] = round(trailing_stop, 8)
                     updated = True
 
-            # التحقق من شروط الإغلاق
+            # 4. فحص الصفقات الراكدة (أكثر من 12 ساعة وربح أقل من 1%)
+            is_stagnant = False
+            try:
+                entry_dt = datetime.strptime(pos["entry_time"], "%Y-%m-%d %H:%M:%S")
+                if (now - entry_dt) >= timedelta(hours=MAX_STAGNANT_HOURS) and pnl_pct < 1.0:
+                    is_stagnant = True
+            except Exception:
+                pass
+
             if curr <= pos["stop_loss"]:
                 reason = "TRAILING PROFIT" if pos.get("trailing_active", False) or curr > entry else "STOP LOSS"
                 to_close.append((pair, curr, reason))
+            elif is_stagnant:
+                to_close.append((pair, curr, "TIME STOP (STAGNANT)"))
             else:
                 mode = "TRAILING" if pos.get("trailing_active", False) else "HOLD"
                 print(f"[{mode}] {pair} | Entry: {entry} | Current: {curr} | PnL: {pnl_pct:+.2f}% | SL: {pos['stop_loss']}")
