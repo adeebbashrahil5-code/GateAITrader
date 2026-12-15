@@ -4,7 +4,7 @@
     "open_positions": {
         "STRK_USDT": {
             "entry_price": 0.04421,
-            "highest_price": 0.04477,
+            "highest_price": 0.04491,
             "amount_coins": 654.8740104048859,
             "invested_usdt": 29.01,
             "take_profit": 0.0459784,
@@ -15,7 +15,7 @@
         },
         "PONS_USDT": {
             "entry_price": 0.13915,
-            "highest_price": 0.13915,
+            "highest_price": 0.13965,
             "amount_coins": 208.06309737693138,
             "invested_usdt": 29.01,
             "take_profit": 0.144716,
@@ -37,7 +37,7 @@
         },
         "EVAA_USDT": {
             "entry_price": 0.5279,
-            "highest_price": 0.5279,
+            "highest_price": 0.5374,
             "amount_coins": 54.84368251562796,
             "invested_usdt": 29.01,
             "take_profit": 0.5490160000000001,
