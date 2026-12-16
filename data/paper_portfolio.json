@@ -1,18 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 82.6337,
+    "usdt_balance": 78.8346,
     "open_positions": {
-        "MITOUSDT": {
-            "entry_price": 0.00344,
-            "highest_price": 0.0035,
-            "amount_coins": 6757.770348837209,
-            "invested_usdt": 23.27,
-            "take_profit": 0.0035776000000000002,
-            "stop_loss": 0.0033539999999999998,
-            "trailing_active": false,
-            "entry_time": "2026-12-16 12:01:58",
-            "reason": "AI:60.3% | Score:70.6/100"
-        },
         "PORTALUSDT": {
             "entry_price": 0.0151,
             "highest_price": 0.0151,
@@ -23,6 +12,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-16 15:21:00",
             "reason": "AI:60.2% | Score:70.6/100"
+        },
+        "MUUBUSDT": {
+            "entry_price": 14.6,
+            "highest_price": 14.6,
+            "amount_coins": 1.7982,
+            "invested_usdt": 26.28,
+            "take_profit": 15.184,
+            "stop_loss": 14.235,
+            "trailing_active": false,
+            "entry_time": "2026-12-16 17:21:05",
+            "reason": "AI:65.0% | Score:67.0/100"
         }
     },
     "trade_history": [
@@ -364,6 +364,18 @@
             "profit_pct": -3.18,
             "entry_time": "2026-12-16 13:45:55",
             "exit_time": "2026-12-16 16:05:18",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "MITOUSDT",
+            "entry_price": 0.00344,
+            "exit_price": 0.00333,
+            "invested_usdt": 23.27,
+            "returned_usdt": 22.4809,
+            "profit_usdt": -0.7891,
+            "profit_pct": -3.39,
+            "entry_time": "2026-12-16 12:01:58",
+            "exit_time": "2026-12-16 17:20:41",
             "reason": "STOP LOSS"
         }
     ],
