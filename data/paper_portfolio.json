@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 113.2217,
+    "usdt_balance": 84.9117,
     "open_positions": {
         "LIT_USDT": {
             "entry_price": 2.191,
@@ -12,6 +12,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-16 08:40:40",
             "reason": "AI:60.0% | Score:65.5/100"
+        },
+        "BR_USDT": {
+            "entry_price": 0.33308,
+            "highest_price": 0.33308,
+            "amount_coins": 84.82460670109283,
+            "invested_usdt": 28.31,
+            "take_profit": 0.3464032,
+            "stop_loss": 0.32475299999999996,
+            "trailing_active": false,
+            "entry_time": "2026-12-16 09:33:39",
+            "reason": "AI:62.0% | Score:68.6/100"
         }
     },
     "trade_history": [
