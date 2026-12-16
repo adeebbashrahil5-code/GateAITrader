@@ -15,11 +15,11 @@
         },
         "PONS_USDT": {
             "entry_price": 0.13915,
-            "highest_price": 0.14762,
+            "highest_price": 0.14824,
             "amount_coins": 208.06309737693138,
             "invested_usdt": 29.01,
             "take_profit": 0.144716,
-            "stop_loss": 0.1454057,
+            "stop_loss": 0.1460164,
             "trailing_active": true,
             "entry_time": "2026-12-15 20:55:44",
             "reason": "AI:71.0% | Score:81.3/100"
