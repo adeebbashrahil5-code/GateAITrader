@@ -4,17 +4,17 @@ from datetime import datetime, timedelta
 import requests
 
 DATA_FILE = os.path.join("data", "paper_portfolio.json")
-GATE_TICKER_URL = "https://" + "api.gateio.ws/api/v4/spot/tickers"
+BINANCE_PRICE_URL = "https://" + "data-api.binance.vision/api/v3/ticker/price"
 
-INITIAL_BALANCE = 150.0      # رأس المال الوهمي الأساسي
+INITIAL_BALANCE = 150.0     # رأس المال الوهمي الأساسي
 MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
-FEE_RATE = 0.002            # عمولة المنصة 0.2%
+FEE_RATE = 0.001            # عمولة Binance المخفضة (0.1%)
 TAKE_PROFIT_PCT = 0.04      # نقطة تفعيل الوقف المتحرك (+4%)
 STOP_LOSS_PCT = 0.025       # وقف خسارة مرن (-2.5%)
 TRAILING_DROP_PCT = 0.015   # يبيع إذا ارتد السعر 1.5% من أعلى قمة بعد تفعيل الربح
 BREAKEVEN_TRIGGER = 0.02    # يرفع وقف الخسارة لنقطة الدخول بمجرد وصول الربح إلى +2%
 COOLDOWN_HOURS = 4          # منع إعادة شراء نفس العملة قبل مرور 4 ساعات من بيعها
-MAX_STAGNANT_HOURS = 12     # إغلاق الصفقة الراكدة تلقائياً بعد 12 ساعة لتحرير رأس المال
+MAX_STAGNANT_HOURS = 12     # إغلاق الصفقة الراكدة تلقائياً بعد 12 ساعة
 
 class PaperTrader:
     def __init__(self):
@@ -47,17 +47,18 @@ class PaperTrader:
 
     def get_live_prices(self):
         try:
-            res = requests.get(GATE_TICKER_URL, timeout=15)
+            res = requests.get(BINANCE_PRICE_URL, timeout=15)
             res.raise_for_status()
-            return {item["currency_pair"]: float(item["last"]) for item in res.json()}
+            return {item["symbol"]: float(item["price"]) for item in res.json()}
         except Exception as e:
-            print("Error fetching live prices:", e)
+            print("Error fetching Binance live prices:", e)
             return {}
 
     def is_in_cooldown(self, pair):
         now = datetime.now()
+        clean_pair = pair.replace("_", "")
         for trade in reversed(self.portfolio["trade_history"]):
-            if trade.get("pair") == pair:
+            if trade.get("pair", "").replace("_", "") == clean_pair:
                 try:
                     exit_dt = datetime.strptime(trade["exit_time"], "%Y-%m-%d %H:%M:%S")
                     if now - exit_dt < timedelta(hours=COOLDOWN_HOURS):
@@ -119,7 +120,8 @@ class PaperTrader:
         now = datetime.now()
 
         for pair, pos in self.portfolio["open_positions"].items():
-            curr = prices.get(pair)
+            lookup_symbol = pair.replace("_", "")
+            curr = prices.get(lookup_symbol)
             if not curr:
                 continue
 
@@ -132,26 +134,22 @@ class PaperTrader:
                 highest = curr
                 updated = True
 
-            # 1. حماية التعادل عند +2%
             if pnl_pct >= (BREAKEVEN_TRIGGER * 100) and pos["stop_loss"] < entry * 1.005:
                 pos["stop_loss"] = round(entry * 1.005, 8)
                 updated = True
                 print(f"[SAFE] {pair} moved Stop Loss to Break-Even (+0.5%)")
 
-            # 2. تفعيل الوقف المتحرك عند +4%
             if curr >= pos["take_profit"] and not pos.get("trailing_active", False):
                 pos["trailing_active"] = True
                 updated = True
                 print(f"[TRAILING ON] {pair} reached +4%! Trailing stop activated.")
 
-            # 3. تحديث الوقف المتحرك
             if pos.get("trailing_active", False):
                 trailing_stop = highest * (1 - TRAILING_DROP_PCT)
                 if trailing_stop > pos["stop_loss"]:
                     pos["stop_loss"] = round(trailing_stop, 8)
                     updated = True
 
-            # 4. فحص الصفقات الراكدة (أكثر من 12 ساعة وربح أقل من 1%)
             is_stagnant = False
             try:
                 entry_dt = datetime.strptime(pos["entry_time"], "%Y-%m-%d %H:%M:%S")
@@ -208,7 +206,7 @@ class PaperTrader:
     def print_summary(self):
         prices = self.get_live_prices()
         open_val = sum(
-            pos["amount_coins"] * prices.get(pair, pos["entry_price"])
+            pos["amount_coins"] * prices.get(pair.replace("_", ""), pos["entry_price"])
             for pair, pos in self.portfolio["open_positions"].items()
         )
         saved_profits = self.portfolio.get("saved_profits", 0.0)
@@ -216,7 +214,7 @@ class PaperTrader:
         total_pnl = total_eq - self.portfolio["initial_balance"]
 
         print("\n========================================")
-        print(" PAPER TRADING PORTFOLIO SUMMARY")
+        print(" BINANCE PAPER PORTFOLIO SUMMARY")
         print("========================================")
         print(f"Available Cash (Trading) : {self.portfolio['usdt_balance']:.2f} USDT")
         print(f"Open Positions Value     : {open_val:.2f} USDT")
