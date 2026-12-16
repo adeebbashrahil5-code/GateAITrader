@@ -1,67 +1,47 @@
 import requests
 
-BASE_URL = "https://" + "api.gateio.ws/api/v4"
-MIN_VOLUME = 100_000  # الحد الأدنى للسيولة 100 ألف دولار
+BINANCE_TICKER_URL = "https://" + "data-api.binance.vision/api/v3/ticker/24hr"
 
-def scan_market(limit=25):
-    print("🔍 [1/4] جاري مسح أسواق Gate.io...")
+EXCLUDED_BASES = {
+    "USDC", "FDUSD", "TUSD", "BUSD", "USDP", "DAI", "USD1", "USDE", "USDY",
+    "EUR", "EURI", "AEUR", "PAXG", "XAUT", "WBTC", "WETH", "STETH", "BNSOL"
+}
+
+def get_top_gainers_and_volume(min_volume_usdt=1500000, top_n=25):
+    """يمسح أزواج USDT النشطة في Binance ويستبعد العملات المستقرة"""
     try:
-        markets_res = requests.get(f"{BASE_URL}/spot/currency_pairs", timeout=20)
-        markets_res.raise_for_status()
-
-        tickers_res = requests.get(f"{BASE_URL}/spot/tickers", timeout=20)
-        tickers_res.raise_for_status()
-
-        markets = markets_res.json()
-        tickers = tickers_res.json()
-
-        # استبعاد العملات المستقرة والرافعة المالية
-        excluded = {"USDC_USDT", "FDUSD_USDT", "TUSD_USDT", "DAI_USDT", "USDD_USDT", "PYUSD_USDT"}
-
-        eligible = {
-            m["id"]
-            for m in markets
-            if m.get("quote") == "USDT"
-            and m.get("trade_status") == "tradable"
-            and not m.get("st_tag", False)
-            and m["id"] not in excluded
-            and not any(tag in m["id"] for tag in ["3L", "3S", "5L", "5S", "BEAR", "BULL"])
-        }
-
-        candidates = []
-        for t in tickers:
-            pair = t.get("currency_pair")
-            if pair not in eligible:
-                continue
-
-            try:
-                price = float(t["last"])
-                volume = float(t["quote_volume"])
-                change = float(t["change_percentage"])
-                bid = float(t["highest_bid"])
-                ask = float(t["lowest_ask"])
-
-                if price <= 0 or volume < MIN_VOLUME or bid <= 0 or ask <= 0 or ask < bid:
-                    continue
-
-                spread = ((ask - bid) / ask) * 100
-                if spread > 0.5:  # تجاهل العملات ذات الفارق السعري الكبير
-                    continue
-
-                candidates.append({
-                    "pair": pair,
-                    "price": price,
-                    "volume": volume,
-                    "change": change,
-                    "spread": spread
-                })
-            except (ValueError, KeyError, TypeError):
-                continue
-
-        candidates.sort(key=lambda c: c["volume"], reverse=True)
-        print(f"✅ تم العثور على {len(candidates)} سوقاً نشطاً. سيتم تحليل أفضل {limit} عملة فنياً.")
-        return candidates[:limit]
-
+        res = requests.get(BINANCE_TICKER_URL, timeout=15)
+        res.raise_for_status()
+        tickers = res.json()
     except Exception as e:
-        print("❌ خطأ في ماسح السوق:", e)
+        print("Error fetching Binance tickers:", e)
         return []
+
+    candidates = []
+    for item in tickers:
+        symbol = item.get("symbol", "")
+        if not symbol.endswith("USDT"):
+            continue
+
+        base = symbol[:-4]
+        if base in EXCLUDED_BASES:
+            continue
+
+        try:
+            vol_usdt = float(item.get("quoteVolume", 0))
+            change_pct = float(item.get("priceChangePercent", 0))
+            last_price = float(item.get("lastPrice", 0))
+
+            if vol_usdt >= min_volume_usdt and last_price > 0 and change_pct > 0.5:
+                candidates.append({
+                    "pair": symbol,
+                    "base": base,
+                    "last": last_price,
+                    "change_pct": change_pct,
+                    "vol_usdt": vol_usdt
+                })
+        except (ValueError, TypeError):
+            continue
+
+    candidates.sort(key=lambda x: (x["change_pct"], x["vol_usdt"]), reverse=True)
+    return candidates[:top_n]
