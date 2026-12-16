@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 24.5598,
+    "usdt_balance": 49.1098,
     "open_positions": {
         "PORTALUSDT": {
             "entry_price": 0.0151,
@@ -15,36 +15,25 @@
         },
         "MUUBUSDT": {
             "entry_price": 14.6,
-            "highest_price": 15.61,
+            "highest_price": 15.65,
             "amount_coins": 1.7982,
             "invested_usdt": 26.28,
             "take_profit": 15.184,
-            "stop_loss": 15.37585,
+            "stop_loss": 15.41525,
             "trailing_active": true,
             "entry_time": "2026-12-16 17:21:05",
             "reason": "AI:65.0% | Score:67.0/100"
         },
         "SNXXBUSDT": {
             "entry_price": 16.23,
-            "highest_price": 16.89,
+            "highest_price": 16.99,
             "amount_coins": 1.6176044362292052,
             "invested_usdt": 26.28,
             "take_profit": 16.8792,
-            "stop_loss": 16.63665,
+            "stop_loss": 16.73515,
             "trailing_active": true,
             "entry_time": "2026-12-16 19:20:51",
             "reason": "AI:60.7% | Score:70.7/100"
-        },
-        "INITUSDT": {
-            "entry_price": 0.1735,
-            "highest_price": 0.18358,
-            "amount_coins": 141.357060518732,
-            "invested_usdt": 24.55,
-            "take_profit": 0.18044,
-            "stop_loss": 0.1808263,
-            "trailing_active": true,
-            "entry_time": "2026-12-16 21:18:10",
-            "reason": "AI:63.9% | Score:71.7/100"
         }
     },
     "trade_history": [
@@ -423,7 +412,19 @@
             "entry_time": "2026-12-16 19:58:24",
             "exit_time": "2026-12-16 21:17:50",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.1735,
+            "exit_price": 0.17869,
+            "invested_usdt": 24.55,
+            "returned_usdt": 25.2338,
+            "profit_usdt": 0.6838,
+            "profit_pct": 2.79,
+            "entry_time": "2026-12-16 21:18:10",
+            "exit_time": "2026-12-16 22:59:59",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 4.6939
+    "saved_profits": 5.3777
 }
