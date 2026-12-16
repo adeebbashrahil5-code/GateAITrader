@@ -1,25 +1,14 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 84.2106,
+    "usdt_balance": 113.2206,
     "open_positions": {
-        "PONS_USDT": {
-            "entry_price": 0.13915,
-            "highest_price": 0.1513,
-            "amount_coins": 208.06309737693138,
-            "invested_usdt": 29.01,
-            "take_profit": 0.144716,
-            "stop_loss": 0.1490305,
-            "trailing_active": true,
-            "entry_time": "2026-12-15 20:55:44",
-            "reason": "AI:71.0% | Score:81.3/100"
-        },
         "SKYAI_USDT": {
             "entry_price": 0.05298,
-            "highest_price": 0.05396,
+            "highest_price": 0.0547,
             "amount_coins": 536.8629671574179,
             "invested_usdt": 28.5,
             "take_profit": 0.0550992,
-            "stop_loss": 0.0516555,
+            "stop_loss": 0.0532449,
             "trailing_active": false,
             "entry_time": "2026-12-16 01:42:02",
             "reason": "AI:66.7% | Score:80.0/100"
@@ -269,7 +258,19 @@
             "entry_time": "2026-12-15 20:56:02",
             "exit_time": "2026-12-16 05:56:03",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "PONS_USDT",
+            "entry_price": 0.13915,
+            "exit_price": 0.1478,
+            "invested_usdt": 29.01,
+            "returned_usdt": 30.6902,
+            "profit_usdt": 1.6802,
+            "profit_pct": 5.79,
+            "entry_time": "2026-12-15 20:55:44",
+            "exit_time": "2026-12-16 06:41:32",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 2.4947
+    "saved_profits": 4.1749
 }
