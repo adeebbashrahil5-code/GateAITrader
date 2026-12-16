@@ -6,12 +6,10 @@ import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 
-BASE_URL = "https://" + "api.gateio.ws/api/v4"
+BINANCE_KLINES_URL = "https://" + "data-api.binance.vision/api/v3/klines"
 PORTFOLIO_FILE = os.path.join("data", "paper_portfolio.json")
 
-
 def load_trade_history():
-    """يقرأ سجل الصفقات السابقة من ملف paper_portfolio.json ليتعلم منه"""
     if not os.path.exists(PORTFOLIO_FILE):
         return []
     try:
@@ -21,34 +19,28 @@ def load_trade_history():
     except Exception:
         return []
 
-
 def fetch_historical_candles(pair, interval="1h", limit=600):
-    """يسحب 600 شمعة تاريخية مع التوقيت لتدريب الذكاء الاصطناعي"""
-    url = f"{BASE_URL}/spot/candlesticks"
-    params = {"currency_pair": pair, "interval": interval, "limit": limit}
+    params = {"symbol": pair, "interval": interval, "limit": limit}
     try:
-        res = requests.get(url, params=params, timeout=15)
+        res = requests.get(BINANCE_KLINES_URL, params=params, timeout=15)
         res.raise_for_status()
         raw = res.json()
         data = []
         for c in raw[:-1]:
             data.append({
-                "timestamp": int(c[0]),
-                "volume": float(c[1]),
-                "close": float(c[2]),
-                "high": float(c[3]),
-                "low": float(c[4]),
-                "open": float(c[5])
+                "timestamp": int(c[0]) // 1000,
+                "open": float(c[1]),
+                "high": float(c[2]),
+                "low": float(c[3]),
+                "close": float(c[4]),
+                "volume": float(c[5])
             })
         return pd.DataFrame(data)
     except Exception:
         return pd.DataFrame()
 
-
 def build_features(df):
-    """يستخرج المؤشرات والأنماط الرياضية من الشموع"""
     df = df.copy()
-
     df["ret_1h"] = df["close"].pct_change(1)
     df["ret_3h"] = df["close"].pct_change(3)
     df["ret_6h"] = df["close"].pct_change(6)
@@ -70,16 +62,11 @@ def build_features(df):
     future_max = df["high"].shift(-4).rolling(4, min_periods=1).max()
     df["target"] = ((future_max - df["close"]) / df["close"] >= 0.015).astype(int)
     df["sample_weight"] = 1.0
-
     return df
 
-
 def inject_past_experiences(df, pair, history):
-    """
-    يدمج صفقات البوت السابقة لنفس العملة في بيانات التدريب بوزن مضاعف (5x)
-    ليتعلم النموذج من أخطائه وأرباحه الحقيقية
-    """
-    pair_trades = [t for t in history if t.get("pair") == pair and "entry_time" in t]
+    clean_pair = pair.replace("_", "")
+    pair_trades = [t for t in history if t.get("pair", "").replace("_", "") == clean_pair and "entry_time" in t]
     if not pair_trades or "timestamp" not in df.columns:
         return df
 
@@ -88,27 +75,23 @@ def inject_past_experiences(df, pair, history):
         try:
             dt = datetime.strptime(trade["entry_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
             entry_ts = int(dt.timestamp())
-            # البحث عن أقرب شمعة قبل لحظة الدخول
             past_candles = df[df["timestamp"] <= entry_ts]
             if not past_candles.empty:
                 idx = past_candles.index[-1]
                 actual_win = 1 if trade.get("profit_usdt", 0) > 0 else 0
                 df.at[idx, "target"] = actual_win
-                df.at[idx, "sample_weight"] = 5.0  # وزن تعليمي مضاعف لتجربة البوت الحقيقية
+                df.at[idx, "sample_weight"] = 5.0
         except Exception:
             continue
     return df
 
-
 def calculate_memory_adjustment(pair, history):
-    """يحسب تعديل الثقة بناءً على سمعة العملة وآخر 5 صفقات للبوت"""
     if not history:
         return 0.0
 
     adj = 0.0
-
-    # 1. تقييم سجل العملة نفسها في المحفظة
-    pair_trades = [t for t in history if t.get("pair") == pair]
+    clean_pair = pair.replace("_", "")
+    pair_trades = [t for t in history if t.get("pair", "").replace("_", "") == clean_pair]
     for t in pair_trades:
         reason = t.get("reason", "")
         profit = t.get("profit_usdt", 0)
@@ -119,25 +102,19 @@ def calculate_memory_adjustment(pair, history):
         else:
             adj -= 4.0
 
-    # حصر تأثير سجل العملة بين -12% و +9%
     adj = max(-12.0, min(9.0, adj))
 
-    # 2. تقييم حالة السوق من آخر 5 صفقات مغلقة عموماً
     recent_5 = history[-5:]
     if len(recent_5) >= 3:
         losses = sum(1 for t in recent_5 if t.get("profit_usdt", 0) <= 0)
         if losses >= 4:
-            adj -= 6.0  # السوق صعب جداً حالياً -> تشديد الشروط
+            adj -= 6.0
         elif losses == 3:
-            adj -= 3.0  # حذر إضافي
+            adj -= 3.0
 
     return round(adj, 1)
 
-
 def predict_win_probability(pair):
-    """
-    يدرب نموذج الذكاء الاصطناعي على تاريخ السوق + ذاكرة أخطاء البوت من JSON
-    """
     df = fetch_historical_candles(pair, interval="1h", limit=600)
     if len(df) < 150:
         return 50.0
