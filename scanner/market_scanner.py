@@ -7,7 +7,7 @@ EXCLUDED_BASES = {
     "EUR", "EURI", "AEUR", "PAXG", "XAUT", "WBTC", "WETH", "STETH", "BNSOL"
 }
 
-def get_top_gainers_and_volume(min_volume_usdt=1500000, top_n=25):
+def scan_market(min_volume_usdt=1500000, top_n=25):
     """يمسح أزواج USDT النشطة في Binance ويستبعد العملات المستقرة"""
     try:
         res = requests.get(BINANCE_TICKER_URL, timeout=15)
