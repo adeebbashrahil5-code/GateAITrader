@@ -7,7 +7,7 @@ EXCLUDED_BASES = {
     "EUR", "EURI", "AEUR", "PAXG", "XAUT", "WBTC", "WETH", "STETH", "BNSOL"
 }
 
-def scan_market(min_volume_usdt=1500000, top_n=25):
+def scan_market(limit=25, min_volume_usdt=1500000):
     """يمسح أزواج USDT النشطة في Binance ويستبعد العملات المستقرة"""
     try:
         res = requests.get(BINANCE_TICKER_URL, timeout=15)
@@ -44,4 +44,4 @@ def scan_market(min_volume_usdt=1500000, top_n=25):
             continue
 
     candidates.sort(key=lambda x: (x["change_pct"], x["vol_usdt"]), reverse=True)
-    return candidates[:top_n]
+    return candidates[:limit]
