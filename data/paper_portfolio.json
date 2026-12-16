@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 42.0015,
+    "usdt_balance": 0.0015,
     "open_positions": {
         "PONS_USDT": {
             "entry_price": 0.14362,
@@ -15,7 +15,7 @@
         },
         "FRAXUSDT": {
             "entry_price": 0.3361,
-            "highest_price": 0.3361,
+            "highest_price": 0.3384,
             "amount_coins": 69.16611127640583,
             "invested_usdt": 23.27,
             "take_profit": 0.349544,
@@ -26,7 +26,7 @@
         },
         "CFXUSDT": {
             "entry_price": 0.03202,
-            "highest_price": 0.03208,
+            "highest_price": 0.03224,
             "amount_coins": 725.6945658963149,
             "invested_usdt": 23.26,
             "take_profit": 0.0333008,
@@ -37,14 +37,25 @@
         },
         "MITOUSDT": {
             "entry_price": 0.00344,
-            "highest_price": 0.00344,
+            "highest_price": 0.00352,
             "amount_coins": 6757.770348837209,
             "invested_usdt": 23.27,
             "take_profit": 0.0035776000000000002,
-            "stop_loss": 0.0033539999999999998,
+            "stop_loss": 0.0034572,
             "trailing_active": false,
             "entry_time": "2026-12-16 12:01:58",
             "reason": "AI:60.3% | Score:70.6/100"
+        },
+        "INITUSDT": {
+            "entry_price": 0.16981,
+            "highest_price": 0.16981,
+            "amount_coins": 247.0879217949473,
+            "invested_usdt": 42.0,
+            "take_profit": 0.1766024,
+            "stop_loss": 0.16556474999999998,
+            "trailing_active": false,
+            "entry_time": "2026-12-16 12:51:03",
+            "reason": "AI:69.3% | Score:80.8/100"
         }
     },
     "trade_history": [
