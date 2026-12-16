@@ -99,3 +99,18 @@ def analyze_pair(pair):
         "signal": signal,
         "reasons": reasons
     }
+
+def run_technical_scan(candidates):
+    """يفحص قائمة العملات المرشحة من ماسح السوق ويعيد نتائج التحليل الفني"""
+    results = []
+    for item in candidates:
+        pair = item["pair"] if isinstance(item, dict) else item
+        analysis = analyze_pair(pair)
+        if analysis:
+            if isinstance(item, dict):
+                analysis["base"] = item.get("base", pair.replace("USDT", ""))
+                analysis["change_pct"] = item.get("change_pct", 0)
+                analysis["vol_usdt"] = item.get("vol_usdt", 0)
+            results.append(analysis)
+    results.sort(key=lambda x: x["score"], reverse=True)
+    return results
