@@ -1,15 +1,15 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0012,
+    "usdt_balance": 33.3442,
     "open_positions": {
         "CFXUSDT": {
             "entry_price": 0.03202,
-            "highest_price": 0.03315,
+            "highest_price": 0.0336,
             "amount_coins": 725.6945658963149,
             "invested_usdt": 23.26,
             "take_profit": 0.0333008,
-            "stop_loss": 0.0321801,
-            "trailing_active": false,
+            "stop_loss": 0.033096,
+            "trailing_active": true,
             "entry_time": "2026-12-16 12:01:55",
             "reason": "AI:78.0% | Score:75.9/100"
         },
@@ -23,17 +23,6 @@
             "trailing_active": false,
             "entry_time": "2026-12-16 12:01:58",
             "reason": "AI:60.3% | Score:70.6/100"
-        },
-        "INITUSDT": {
-            "entry_price": 0.1681,
-            "highest_price": 0.1745,
-            "amount_coins": 207.52575847709699,
-            "invested_usdt": 34.92,
-            "take_profit": 0.174824,
-            "stop_loss": 0.1689405,
-            "trailing_active": false,
-            "entry_time": "2026-12-16 12:55:10",
-            "reason": "AI:69.3% | Score:80.8/100"
         },
         "IMXUSDT": {
             "entry_price": 0.0726,
@@ -349,6 +338,18 @@
             "profit_pct": -8.81,
             "entry_time": "2026-12-16 12:01:54",
             "exit_time": "2026-12-16 13:45:39",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.1681,
+            "exit_price": 0.16083,
+            "invested_usdt": 34.92,
+            "returned_usdt": 33.343,
+            "profit_usdt": -1.577,
+            "profit_pct": -4.52,
+            "entry_time": "2026-12-16 12:55:10",
+            "exit_time": "2026-12-16 14:34:33",
             "reason": "STOP LOSS"
         }
     ],
