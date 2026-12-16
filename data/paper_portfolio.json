@@ -15,18 +15,18 @@
         },
         "MUUBUSDT": {
             "entry_price": 14.6,
-            "highest_price": 15.37,
+            "highest_price": 15.6,
             "amount_coins": 1.7982,
             "invested_usdt": 26.28,
             "take_profit": 15.184,
-            "stop_loss": 15.13945,
+            "stop_loss": 15.366,
             "trailing_active": true,
             "entry_time": "2026-12-16 17:21:05",
             "reason": "AI:65.0% | Score:67.0/100"
         },
         "SNXXBUSDT": {
             "entry_price": 16.23,
-            "highest_price": 16.69,
+            "highest_price": 16.84,
             "amount_coins": 1.6176044362292052,
             "invested_usdt": 26.28,
             "take_profit": 16.8792,
@@ -37,12 +37,12 @@
         },
         "INITUSDT": {
             "entry_price": 0.1735,
-            "highest_price": 0.1735,
+            "highest_price": 0.18358,
             "amount_coins": 141.357060518732,
             "invested_usdt": 24.55,
             "take_profit": 0.18044,
-            "stop_loss": 0.1691625,
-            "trailing_active": false,
+            "stop_loss": 0.1808263,
+            "trailing_active": true,
             "entry_time": "2026-12-16 21:18:10",
             "reason": "AI:63.9% | Score:71.7/100"
         }
