@@ -15,11 +15,11 @@
         },
         "PONS_USDT": {
             "entry_price": 0.13915,
-            "highest_price": 0.13965,
+            "highest_price": 0.14288,
             "amount_coins": 208.06309737693138,
             "invested_usdt": 29.01,
             "take_profit": 0.144716,
-            "stop_loss": 0.13567125,
+            "stop_loss": 0.13984575,
             "trailing_active": false,
             "entry_time": "2026-12-15 20:55:44",
             "reason": "AI:71.0% | Score:81.3/100"
@@ -37,7 +37,7 @@
         },
         "SKYAI_USDT": {
             "entry_price": 0.05298,
-            "highest_price": 0.05298,
+            "highest_price": 0.05391,
             "amount_coins": 536.8629671574179,
             "invested_usdt": 28.5,
             "take_profit": 0.0550992,
