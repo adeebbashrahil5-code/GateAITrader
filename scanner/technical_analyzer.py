@@ -96,6 +96,7 @@ def analyze_pair(pair):
         "ema21": round(ema_21, 6),
         "vol_spike": round(vol_spike, 2),
         "score": score,
+        "tech_score": score,
         "signal": signal,
         "reasons": reasons
     }
@@ -112,5 +113,5 @@ def run_technical_scan(candidates):
                 analysis["change_pct"] = item.get("change_pct", 0)
                 analysis["vol_usdt"] = item.get("vol_usdt", 0)
             results.append(analysis)
-    results.sort(key=lambda x: x["score"], reverse=True)
+    results.sort(key=lambda x: x["tech_score"], reverse=True)
     return results
