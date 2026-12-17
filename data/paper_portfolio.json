@@ -37,7 +37,7 @@
         },
         "RAYUSDT": {
             "entry_price": 1.224,
-            "highest_price": 1.224,
+            "highest_price": 1.2346,
             "amount_coins": 20.926764705882356,
             "invested_usdt": 25.64,
             "take_profit": 1.27296,
@@ -48,7 +48,7 @@
         },
         "CHIPUSDT": {
             "entry_price": 0.01763,
-            "highest_price": 0.01763,
+            "highest_price": 0.01765,
             "amount_coins": 1453.4515031196825,
             "invested_usdt": 25.65,
             "take_profit": 0.0183352,
