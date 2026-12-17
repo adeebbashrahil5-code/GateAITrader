@@ -35,20 +35,9 @@
             "entry_time": "2026-12-17 02:37:14",
             "reason": "AI:62.9% | Score:71.4/100"
         },
-        "INITUSDT": {
-            "entry_price": 0.1811,
-            "highest_price": 0.20908,
-            "amount_coins": 135.48006626173384,
-            "invested_usdt": 24.56,
-            "take_profit": 0.188344,
-            "stop_loss": 0.2059438,
-            "trailing_active": true,
-            "entry_time": "2026-12-17 03:20:28",
-            "reason": "AI:63.1% | Score:66.4/100"
-        },
         "ZROUSDT": {
             "entry_price": 0.658,
-            "highest_price": 0.659,
+            "highest_price": 0.662,
             "amount_coins": 42.313267477203645,
             "invested_usdt": 27.87,
             "take_profit": 0.68432,
@@ -56,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-17 04:49:22",
             "reason": "AI:60.1% | Score:65.5/100"
+        },
+        "HEIUSDT": {
+            "entry_price": 0.0212,
+            "highest_price": 0.0212,
+            "amount_coins": 1157.332075471698,
+            "invested_usdt": 24.56,
+            "take_profit": 0.022048,
+            "stop_loss": 0.02067,
+            "trailing_active": false,
+            "entry_time": "2026-12-17 07:20:39",
+            "reason": "AI:91.3% | Score:79.9/100"
         }
     },
     "trade_history": [
@@ -458,7 +458,19 @@
             "entry_time": "2026-12-16 15:21:00",
             "exit_time": "2026-12-17 04:00:42",
             "reason": "TIME STOP (STAGNANT)"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.1811,
+            "exit_price": 0.20392,
+            "invested_usdt": 24.56,
+            "returned_usdt": 27.5995,
+            "profit_usdt": 3.0395,
+            "profit_pct": 12.38,
+            "entry_time": "2026-12-17 03:20:28",
+            "exit_time": "2026-12-17 07:20:18",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 5.3777
+    "saved_profits": 8.4172
 }
