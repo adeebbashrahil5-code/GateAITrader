@@ -2,17 +2,6 @@
     "initial_balance": 150.0,
     "usdt_balance": -0.0009,
     "open_positions": {
-        "MUUBUSDT": {
-            "entry_price": 14.6,
-            "highest_price": 16.34,
-            "amount_coins": 1.7982,
-            "invested_usdt": 26.28,
-            "take_profit": 15.184,
-            "stop_loss": 16.0949,
-            "trailing_active": true,
-            "entry_time": "2026-12-16 17:21:05",
-            "reason": "AI:65.0% | Score:67.0/100"
-        },
         "SNXXBUSDT": {
             "entry_price": 16.23,
             "highest_price": 18.29,
@@ -56,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-17 09:54:13",
             "reason": "AI:74.0% | Score:74.7/100"
+        },
+        "FFUSDT": {
+            "entry_price": 0.0446,
+            "highest_price": 0.0446,
+            "amount_coins": 588.6484304932735,
+            "invested_usdt": 26.28,
+            "take_profit": 0.046384,
+            "stop_loss": 0.043485,
+            "trailing_active": false,
+            "entry_time": "2026-12-17 11:16:36",
+            "reason": "AI:80.1% | Score:76.5/100"
         }
     },
     "trade_history": [
@@ -482,7 +482,19 @@
             "entry_time": "2026-12-17 07:20:39",
             "exit_time": "2026-12-17 09:53:55",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "MUUBUSDT",
+            "entry_price": 14.6,
+            "exit_price": 16.07,
+            "invested_usdt": 26.28,
+            "returned_usdt": 28.8682,
+            "profit_usdt": 2.5882,
+            "profit_pct": 9.85,
+            "entry_time": "2026-12-16 17:21:05",
+            "exit_time": "2026-12-17 11:16:22",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 9.0618
+    "saved_profits": 11.65
 }
