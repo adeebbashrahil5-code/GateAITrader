@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": -0.003,
+    "usdt_balance": 0.0002,
     "open_positions": {
         "ZROUSDT": {
             "entry_price": 0.658,
@@ -24,28 +24,6 @@
             "entry_time": "2026-12-17 09:54:13",
             "reason": "AI:74.0% | Score:74.7/100"
         },
-        "INITUSDT": {
-            "entry_price": 0.21306,
-            "highest_price": 0.24434,
-            "amount_coins": 119.18980568853844,
-            "invested_usdt": 25.42,
-            "take_profit": 0.2215824,
-            "stop_loss": 0.2406749,
-            "trailing_active": true,
-            "entry_time": "2026-12-17 13:38:58",
-            "reason": "AI:82.0% | Score:77.1/100"
-        },
-        "MUUBUSDT": {
-            "entry_price": 16.56,
-            "highest_price": 17.0,
-            "amount_coins": 1.525646739130435,
-            "invested_usdt": 25.29,
-            "take_profit": 17.2224,
-            "stop_loss": 16.6428,
-            "trailing_active": false,
-            "entry_time": "2026-12-17 16:31:06",
-            "reason": "AI:73.1% | Score:74.4/100"
-        },
         "KORUBUSDT": {
             "entry_price": 6.71,
             "highest_price": 6.97,
@@ -56,6 +34,28 @@
             "trailing_active": false,
             "entry_time": "2026-12-17 16:31:16",
             "reason": "AI:78.1% | Score:68.4/100"
+        },
+        "SOXLBUSDT": {
+            "entry_price": 44.24,
+            "highest_price": 44.24,
+            "amount_coins": 0.5710829566003617,
+            "invested_usdt": 25.29,
+            "take_profit": 46.009600000000006,
+            "stop_loss": 43.134,
+            "trailing_active": false,
+            "entry_time": "2026-12-17 21:08:28",
+            "reason": "AI:70.2% | Score:76.1/100"
+        },
+        "NVDABUSDT": {
+            "entry_price": 137.59,
+            "highest_price": 137.59,
+            "amount_coins": 0.1836231557525983,
+            "invested_usdt": 25.29,
+            "take_profit": 143.0936,
+            "stop_loss": 134.15025,
+            "trailing_active": false,
+            "entry_time": "2026-12-17 21:08:30",
+            "reason": "AI:69.0% | Score:75.7/100"
         }
     },
     "trade_history": [
@@ -554,7 +554,31 @@
             "entry_time": "2026-12-17 15:55:38",
             "exit_time": "2026-12-17 16:30:38",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.21306,
+            "exit_price": 0.2364,
+            "invested_usdt": 25.42,
+            "returned_usdt": 28.1483,
+            "profit_usdt": 2.7283,
+            "profit_pct": 10.73,
+            "entry_time": "2026-12-17 13:38:58",
+            "exit_time": "2026-12-17 21:08:16",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "MUUBUSDT",
+            "entry_price": 16.56,
+            "exit_price": 16.51,
+            "invested_usdt": 25.29,
+            "returned_usdt": 25.1632,
+            "profit_usdt": -0.1268,
+            "profit_pct": -0.5,
+            "entry_time": "2026-12-17 16:31:06",
+            "exit_time": "2026-12-17 21:08:16",
+            "reason": "STOP LOSS"
         }
     ],
-    "saved_profits": 15.7123
+    "saved_profits": 18.4406
 }
