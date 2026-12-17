@@ -15,7 +15,7 @@
         },
         "SAPIENUSDT": {
             "entry_price": 0.04199,
-            "highest_price": 0.04228,
+            "highest_price": 0.04251,
             "amount_coins": 584.3162657775661,
             "invested_usdt": 24.56,
             "take_profit": 0.0436696,
@@ -26,11 +26,11 @@
         },
         "INITUSDT": {
             "entry_price": 0.21306,
-            "highest_price": 0.23513,
+            "highest_price": 0.23754,
             "amount_coins": 119.18980568853844,
             "invested_usdt": 25.42,
             "take_profit": 0.2215824,
-            "stop_loss": 0.23160305,
+            "stop_loss": 0.2339769,
             "trailing_active": true,
             "entry_time": "2026-12-17 13:38:58",
             "reason": "AI:82.0% | Score:77.1/100"
