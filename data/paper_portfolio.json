@@ -15,7 +15,7 @@
         },
         "SAPIENUSDT": {
             "entry_price": 0.04199,
-            "highest_price": 0.04259,
+            "highest_price": 0.04282,
             "amount_coins": 584.3162657775661,
             "invested_usdt": 24.56,
             "take_profit": 0.0436696,
@@ -26,29 +26,29 @@
         },
         "INITUSDT": {
             "entry_price": 0.21306,
-            "highest_price": 0.24247,
+            "highest_price": 0.24434,
             "amount_coins": 119.18980568853844,
             "invested_usdt": 25.42,
             "take_profit": 0.2215824,
-            "stop_loss": 0.23883295,
+            "stop_loss": 0.2406749,
             "trailing_active": true,
             "entry_time": "2026-12-17 13:38:58",
             "reason": "AI:82.0% | Score:77.1/100"
         },
         "MUUBUSDT": {
             "entry_price": 16.56,
-            "highest_price": 16.86,
+            "highest_price": 17.0,
             "amount_coins": 1.525646739130435,
             "invested_usdt": 25.29,
             "take_profit": 17.2224,
-            "stop_loss": 16.145999999999997,
+            "stop_loss": 16.6428,
             "trailing_active": false,
             "entry_time": "2026-12-17 16:31:06",
             "reason": "AI:73.1% | Score:74.4/100"
         },
         "KORUBUSDT": {
             "entry_price": 6.71,
-            "highest_price": 6.91,
+            "highest_price": 6.97,
             "amount_coins": 3.7652324888226527,
             "invested_usdt": 25.29,
             "take_profit": 6.978400000000001,
