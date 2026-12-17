@@ -48,11 +48,11 @@
         },
         "FFUSDT": {
             "entry_price": 0.0446,
-            "highest_price": 0.0446,
+            "highest_price": 0.04602,
             "amount_coins": 588.6484304932735,
             "invested_usdt": 26.28,
             "take_profit": 0.046384,
-            "stop_loss": 0.043485,
+            "stop_loss": 0.044823,
             "trailing_active": false,
             "entry_time": "2026-12-17 11:16:36",
             "reason": "AI:80.1% | Score:76.5/100"
