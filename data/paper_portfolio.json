@@ -26,7 +26,7 @@
         },
         "SOXLBUSDT": {
             "entry_price": 37.94,
-            "highest_price": 37.96,
+            "highest_price": 38.08,
             "amount_coins": 0.6464272535582499,
             "invested_usdt": 24.55,
             "take_profit": 39.4576,
@@ -37,11 +37,11 @@
         },
         "INITUSDT": {
             "entry_price": 0.1811,
-            "highest_price": 0.19615,
+            "highest_price": 0.20908,
             "amount_coins": 135.48006626173384,
             "invested_usdt": 24.56,
             "take_profit": 0.188344,
-            "stop_loss": 0.19320775,
+            "stop_loss": 0.2059438,
             "trailing_active": true,
             "entry_time": "2026-12-17 03:20:28",
             "reason": "AI:63.1% | Score:66.4/100"
