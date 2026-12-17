@@ -4,29 +4,29 @@
     "open_positions": {
         "MUUBUSDT": {
             "entry_price": 14.6,
-            "highest_price": 15.79,
+            "highest_price": 16.07,
             "amount_coins": 1.7982,
             "invested_usdt": 26.28,
             "take_profit": 15.184,
-            "stop_loss": 15.55315,
+            "stop_loss": 15.82895,
             "trailing_active": true,
             "entry_time": "2026-12-16 17:21:05",
             "reason": "AI:65.0% | Score:67.0/100"
         },
         "SNXXBUSDT": {
             "entry_price": 16.23,
-            "highest_price": 17.56,
+            "highest_price": 17.9,
             "amount_coins": 1.6176044362292052,
             "invested_usdt": 26.28,
             "take_profit": 16.8792,
-            "stop_loss": 17.2966,
+            "stop_loss": 17.6315,
             "trailing_active": true,
             "entry_time": "2026-12-16 19:20:51",
             "reason": "AI:60.7% | Score:70.7/100"
         },
         "SOXLBUSDT": {
             "entry_price": 37.94,
-            "highest_price": 38.7,
+            "highest_price": 39.15,
             "amount_coins": 0.6464272535582499,
             "invested_usdt": 24.55,
             "take_profit": 39.4576,
@@ -37,7 +37,7 @@
         },
         "ZROUSDT": {
             "entry_price": 0.658,
-            "highest_price": 0.663,
+            "highest_price": 0.664,
             "amount_coins": 42.313267477203645,
             "invested_usdt": 27.87,
             "take_profit": 0.68432,
