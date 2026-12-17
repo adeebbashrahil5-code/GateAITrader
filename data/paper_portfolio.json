@@ -48,12 +48,12 @@
         },
         "INITUSDT": {
             "entry_price": 0.21306,
-            "highest_price": 0.21306,
+            "highest_price": 0.22272,
             "amount_coins": 119.18980568853844,
             "invested_usdt": 25.42,
             "take_profit": 0.2215824,
-            "stop_loss": 0.2077335,
-            "trailing_active": false,
+            "stop_loss": 0.2193792,
+            "trailing_active": true,
             "entry_time": "2026-12-17 13:38:58",
             "reason": "AI:82.0% | Score:77.1/100"
         }
