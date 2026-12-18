@@ -48,12 +48,12 @@
         },
         "MOVRUSDT": {
             "entry_price": 0.198,
-            "highest_price": 0.198,
+            "highest_price": 0.217,
             "amount_coins": 129.36545454545455,
             "invested_usdt": 25.64,
             "take_profit": 0.20592000000000002,
-            "stop_loss": 0.19305,
-            "trailing_active": false,
+            "stop_loss": 0.213745,
+            "trailing_active": true,
             "entry_time": "2026-12-18 03:50:14",
             "reason": "AI:77.0% | Score:70.6/100"
         }
