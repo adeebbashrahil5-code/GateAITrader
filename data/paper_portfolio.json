@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0041,
+    "usdt_balance": -0.0039,
     "open_positions": {
         "NVDABUSDT": {
             "entry_price": 137.59,
@@ -15,12 +15,12 @@
         },
         "NMRUSDT": {
             "entry_price": 9.07,
-            "highest_price": 9.22,
+            "highest_price": 9.5,
             "amount_coins": 2.824074972436604,
             "invested_usdt": 25.64,
             "take_profit": 9.4328,
-            "stop_loss": 8.84325,
-            "trailing_active": false,
+            "stop_loss": 9.3575,
+            "trailing_active": true,
             "entry_time": "2026-12-17 21:44:49",
             "reason": "AI:89.1% | Score:79.2/100"
         },
@@ -35,27 +35,27 @@
             "entry_time": "2026-12-17 21:44:51",
             "reason": "AI:74.6% | Score:74.9/100"
         },
-        "CHIPUSDT": {
-            "entry_price": 0.01763,
-            "highest_price": 0.01767,
-            "amount_coins": 1453.4515031196825,
-            "invested_usdt": 25.65,
-            "take_profit": 0.0183352,
-            "stop_loss": 0.01718925,
+        "MMTUSDT": {
+            "entry_price": 0.1358,
+            "highest_price": 0.1358,
+            "amount_coins": 179.05493372606776,
+            "invested_usdt": 24.34,
+            "take_profit": 0.141232,
+            "stop_loss": 0.132405,
             "trailing_active": false,
-            "entry_time": "2026-12-17 21:44:52",
-            "reason": "AI:61.5% | Score:71.0/100"
+            "entry_time": "2026-12-18 03:06:24",
+            "reason": "AI:74.4% | Score:74.8/100"
         },
-        "INITUSDT": {
-            "entry_price": 0.24573,
-            "highest_price": 0.24573,
-            "amount_coins": 99.2373336588939,
-            "invested_usdt": 24.41,
-            "take_profit": 0.2555592,
-            "stop_loss": 0.23958675,
+        "BANKUSDT": {
+            "entry_price": 0.0124,
+            "highest_price": 0.0124,
+            "amount_coins": 1960.9403225806452,
+            "invested_usdt": 24.34,
+            "take_profit": 0.012896,
+            "stop_loss": 0.01209,
             "trailing_active": false,
-            "entry_time": "2026-12-18 02:20:49",
-            "reason": "AI:71.1% | Score:73.8/100"
+            "entry_time": "2026-12-18 03:06:25",
+            "reason": "AI:72.7% | Score:74.3/100"
         }
     },
     "trade_history": [
@@ -626,6 +626,30 @@
             "entry_time": "2026-12-17 09:54:13",
             "exit_time": "2026-12-18 02:20:30",
             "reason": "TIME STOP (STAGNANT)"
+        },
+        {
+            "pair": "CHIPUSDT",
+            "entry_price": 0.01763,
+            "exit_price": 0.01718,
+            "invested_usdt": 25.65,
+            "returned_usdt": 24.9453,
+            "profit_usdt": -0.7047,
+            "profit_pct": -2.75,
+            "entry_time": "2026-12-17 21:44:52",
+            "exit_time": "2026-12-18 03:06:04",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.24573,
+            "exit_price": 0.23933,
+            "invested_usdt": 24.41,
+            "returned_usdt": 23.7267,
+            "profit_usdt": -0.6833,
+            "profit_pct": -2.8,
+            "entry_time": "2026-12-18 02:20:49",
+            "exit_time": "2026-12-18 03:06:04",
+            "reason": "STOP LOSS"
         }
     ],
     "saved_profits": 19.1035
