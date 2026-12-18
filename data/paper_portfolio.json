@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0011,
+    "usdt_balance": 24.473,
     "open_positions": {
         "RAYUSDT": {
             "entry_price": 1.224,
@@ -15,7 +15,7 @@
         },
         "MMTUSDT": {
             "entry_price": 0.1358,
-            "highest_price": 0.1367,
+            "highest_price": 0.1371,
             "amount_coins": 179.05493372606776,
             "invested_usdt": 24.34,
             "take_profit": 0.141232,
@@ -23,28 +23,6 @@
             "trailing_active": false,
             "entry_time": "2026-12-18 03:06:24",
             "reason": "AI:74.4% | Score:74.8/100"
-        },
-        "BANKUSDT": {
-            "entry_price": 0.0124,
-            "highest_price": 0.0126,
-            "amount_coins": 1960.9403225806452,
-            "invested_usdt": 24.34,
-            "take_profit": 0.012896,
-            "stop_loss": 0.01209,
-            "trailing_active": false,
-            "entry_time": "2026-12-18 03:06:25",
-            "reason": "AI:72.7% | Score:74.3/100"
-        },
-        "MOVRUSDT": {
-            "entry_price": 0.198,
-            "highest_price": 0.229,
-            "amount_coins": 129.36545454545455,
-            "invested_usdt": 25.64,
-            "take_profit": 0.20592000000000002,
-            "stop_loss": 0.225565,
-            "trailing_active": true,
-            "entry_time": "2026-12-18 03:50:14",
-            "reason": "AI:77.0% | Score:70.6/100"
         },
         "FRAXUSDT": {
             "entry_price": 0.3539,
@@ -56,6 +34,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-18 05:20:39",
             "reason": "AI:66.9% | Score:72.6/100"
+        },
+        "EDENUSDT": {
+            "entry_price": 0.06356,
+            "highest_price": 0.06356,
+            "amount_coins": 384.76274386406544,
+            "invested_usdt": 24.48,
+            "take_profit": 0.0661024,
+            "stop_loss": 0.061971000000000005,
+            "trailing_active": false,
+            "entry_time": "2026-12-18 06:52:39",
+            "reason": "AI:79.4% | Score:76.3/100"
         }
     },
     "trade_history": [
@@ -674,7 +663,31 @@
             "entry_time": "2026-12-17 21:08:30",
             "exit_time": "2026-12-18 05:20:26",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "BANKUSDT",
+            "entry_price": 0.0124,
+            "exit_price": 0.0119,
+            "invested_usdt": 24.34,
+            "returned_usdt": 23.3119,
+            "profit_usdt": -1.0281,
+            "profit_pct": -4.22,
+            "entry_time": "2026-12-18 03:06:25",
+            "exit_time": "2026-12-18 06:52:20",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "MOVRUSDT",
+            "entry_price": 0.198,
+            "exit_price": 0.212,
+            "invested_usdt": 25.64,
+            "returned_usdt": 27.3981,
+            "profit_usdt": 1.7581,
+            "profit_pct": 6.86,
+            "entry_time": "2026-12-18 03:50:14",
+            "exit_time": "2026-12-18 06:52:20",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 19.3908
+    "saved_profits": 21.1489
 }
