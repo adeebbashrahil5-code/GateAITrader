@@ -4,7 +4,7 @@
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.02636,
+            "highest_price": 0.0264,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
@@ -15,7 +15,7 @@
         },
         "ANTBUSDT": {
             "entry_price": 143.52,
-            "highest_price": 145.0,
+            "highest_price": 146.2,
             "amount_coins": 0.16796174749163878,
             "invested_usdt": 24.13,
             "take_profit": 149.26080000000002,
@@ -37,7 +37,7 @@
         },
         "STXUSDT": {
             "entry_price": 0.1965,
-            "highest_price": 0.1965,
+            "highest_price": 0.1995,
             "amount_coins": 118.35480916030535,
             "invested_usdt": 23.28,
             "take_profit": 0.20436,
