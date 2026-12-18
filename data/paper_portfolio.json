@@ -15,12 +15,12 @@
         },
         "ANTBUSDT": {
             "entry_price": 143.52,
-            "highest_price": 149.22,
+            "highest_price": 153.77,
             "amount_coins": 0.16796174749163878,
             "invested_usdt": 24.13,
             "take_profit": 149.26080000000002,
-            "stop_loss": 144.2376,
-            "trailing_active": false,
+            "stop_loss": 151.46345,
+            "trailing_active": true,
             "entry_time": "2026-12-18 16:54:00",
             "reason": "AI:82.9% | Score:77.4/100"
         },
