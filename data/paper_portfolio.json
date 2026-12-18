@@ -4,11 +4,11 @@
     "open_positions": {
         "SOXLBUSDT": {
             "entry_price": 42.44,
-            "highest_price": 44.22,
+            "highest_price": 45.13,
             "amount_coins": 0.5639971724787937,
             "invested_usdt": 23.96,
             "take_profit": 44.1376,
-            "stop_loss": 43.5567,
+            "stop_loss": 44.45305,
             "trailing_active": true,
             "entry_time": "2026-12-18 10:57:59",
             "reason": "AI:60.5% | Score:65.6/100"
@@ -26,29 +26,29 @@
         },
         "ZILUSDT": {
             "entry_price": 0.000867,
-            "highest_price": 0.000916,
+            "highest_price": 0.000944,
             "amount_coins": 27803.771626297577,
             "invested_usdt": 24.13,
             "take_profit": 0.0009016800000000001,
-            "stop_loss": 0.00090226,
+            "stop_loss": 0.00092984,
             "trailing_active": true,
             "entry_time": "2026-12-18 14:05:22",
             "reason": "AI:76.0% | Score:75.3/100"
         },
         "INITUSDT": {
             "entry_price": 0.26169,
-            "highest_price": 0.26169,
+            "highest_price": 0.27359,
             "amount_coins": 92.15430471168177,
             "invested_usdt": 24.14,
             "take_profit": 0.2721576,
-            "stop_loss": 0.25514774999999995,
-            "trailing_active": false,
+            "stop_loss": 0.26948615,
+            "trailing_active": true,
             "entry_time": "2026-12-18 16:53:58",
             "reason": "AI:84.0% | Score:77.7/100"
         },
         "ANTBUSDT": {
             "entry_price": 143.52,
-            "highest_price": 143.52,
+            "highest_price": 143.86,
             "amount_coins": 0.16796174749163878,
             "invested_usdt": 24.13,
             "take_profit": 149.26080000000002,
