@@ -15,7 +15,7 @@
         },
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.02564,
+            "highest_price": 0.02575,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
@@ -26,22 +26,22 @@
         },
         "LISTAUSDT": {
             "entry_price": 0.1159,
-            "highest_price": 0.1253,
+            "highest_price": 0.131,
             "amount_coins": 207.98852459016393,
             "invested_usdt": 24.13,
             "take_profit": 0.120536,
-            "stop_loss": 0.1234205,
+            "stop_loss": 0.129035,
             "trailing_active": true,
             "entry_time": "2026-12-18 12:14:13",
             "reason": "AI:94.8% | Score:70.9/100"
         },
         "FFUSDT": {
             "entry_price": 0.04733,
-            "highest_price": 0.05069,
+            "highest_price": 0.05398,
             "amount_coins": 509.52588210437364,
             "invested_usdt": 24.14,
             "take_profit": 0.0492232,
-            "stop_loss": 0.04992965,
+            "stop_loss": 0.0531703,
             "trailing_active": true,
             "entry_time": "2026-12-18 13:13:21",
             "reason": "AI:61.2% | Score:70.9/100"
