@@ -1,18 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": -0.0034,
+    "usdt_balance": 0.0041,
     "open_positions": {
-        "SAPIENUSDT": {
-            "entry_price": 0.04199,
-            "highest_price": 0.04282,
-            "amount_coins": 584.3162657775661,
-            "invested_usdt": 24.56,
-            "take_profit": 0.0436696,
-            "stop_loss": 0.04094025,
-            "trailing_active": false,
-            "entry_time": "2026-12-17 09:54:13",
-            "reason": "AI:74.0% | Score:74.7/100"
-        },
         "NVDABUSDT": {
             "entry_price": 137.59,
             "highest_price": 137.59,
@@ -26,7 +15,7 @@
         },
         "NMRUSDT": {
             "entry_price": 9.07,
-            "highest_price": 9.18,
+            "highest_price": 9.22,
             "amount_coins": 2.824074972436604,
             "invested_usdt": 25.64,
             "take_profit": 9.4328,
@@ -56,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-17 21:44:52",
             "reason": "AI:61.5% | Score:71.0/100"
+        },
+        "INITUSDT": {
+            "entry_price": 0.24573,
+            "highest_price": 0.24573,
+            "amount_coins": 99.2373336588939,
+            "invested_usdt": 24.41,
+            "take_profit": 0.2555592,
+            "stop_loss": 0.23958675,
+            "trailing_active": false,
+            "entry_time": "2026-12-18 02:20:49",
+            "reason": "AI:71.1% | Score:73.8/100"
         }
     },
     "trade_history": [
@@ -614,6 +614,18 @@
             "entry_time": "2026-12-17 21:08:28",
             "exit_time": "2026-12-17 21:44:36",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "SAPIENUSDT",
+            "entry_price": 0.04199,
+            "exit_price": 0.04183,
+            "invested_usdt": 24.56,
+            "returned_usdt": 24.4175,
+            "profit_usdt": -0.1425,
+            "profit_pct": -0.58,
+            "entry_time": "2026-12-17 09:54:13",
+            "exit_time": "2026-12-18 02:20:30",
+            "reason": "TIME STOP (STAGNANT)"
         }
     ],
     "saved_profits": 19.1035
