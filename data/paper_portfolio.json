@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 23.9546,
+    "usdt_balance": 47.7246,
     "open_positions": {
         "MMTUSDT": {
             "entry_price": 0.1358,
@@ -15,29 +15,18 @@
         },
         "EDENUSDT": {
             "entry_price": 0.06356,
-            "highest_price": 0.06649,
+            "highest_price": 0.0712,
             "amount_coins": 384.76274386406544,
             "invested_usdt": 24.48,
             "take_profit": 0.0661024,
-            "stop_loss": 0.06549265,
+            "stop_loss": 0.070132,
             "trailing_active": true,
             "entry_time": "2026-12-18 06:52:39",
             "reason": "AI:79.4% | Score:76.3/100"
         },
-        "INITUSDT": {
-            "entry_price": 0.24848,
-            "highest_price": 0.26563,
-            "amount_coins": 95.56596104314231,
-            "invested_usdt": 23.77,
-            "take_profit": 0.2584192,
-            "stop_loss": 0.26164555,
-            "trailing_active": true,
-            "entry_time": "2026-12-18 07:52:43",
-            "reason": "AI:74.7% | Score:74.9/100"
-        },
         "SOXLBUSDT": {
             "entry_price": 42.44,
-            "highest_price": 42.44,
+            "highest_price": 42.49,
             "amount_coins": 0.5639971724787937,
             "invested_usdt": 23.96,
             "take_profit": 44.1376,
@@ -723,7 +712,19 @@
             "entry_time": "2026-12-17 21:44:51",
             "exit_time": "2026-12-18 10:15:45",
             "reason": "TIME STOP (STAGNANT)"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.24848,
+            "exit_price": 0.25211,
+            "invested_usdt": 23.77,
+            "returned_usdt": 24.069,
+            "profit_usdt": 0.299,
+            "profit_pct": 1.26,
+            "entry_time": "2026-12-18 07:52:43",
+            "exit_time": "2026-12-18 11:31:36",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 21.1489
+    "saved_profits": 21.4479
 }
