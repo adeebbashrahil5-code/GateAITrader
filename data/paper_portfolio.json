@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0028,
+    "usdt_balance": 22.8652,
     "open_positions": {
         "RAYUSDT": {
             "entry_price": 1.224,
@@ -15,7 +15,7 @@
         },
         "MMTUSDT": {
             "entry_price": 0.1358,
-            "highest_price": 0.1371,
+            "highest_price": 0.1373,
             "amount_coins": 179.05493372606776,
             "invested_usdt": 24.34,
             "take_profit": 0.141232,
@@ -35,24 +35,13 @@
             "entry_time": "2026-12-18 06:52:39",
             "reason": "AI:79.4% | Score:76.3/100"
         },
-        "EGLDUSDT": {
-            "entry_price": 2.51,
-            "highest_price": 2.51,
-            "amount_coins": 9.46064940239044,
-            "invested_usdt": 23.77,
-            "take_profit": 2.6104,
-            "stop_loss": 2.44725,
-            "trailing_active": false,
-            "entry_time": "2026-12-18 07:52:41",
-            "reason": "AI:81.3% | Score:76.9/100"
-        },
         "INITUSDT": {
             "entry_price": 0.24848,
-            "highest_price": 0.25006,
+            "highest_price": 0.25589,
             "amount_coins": 95.56596104314231,
             "invested_usdt": 23.77,
             "take_profit": 0.2584192,
-            "stop_loss": 0.242268,
+            "stop_loss": 0.2497224,
             "trailing_active": false,
             "entry_time": "2026-12-18 07:52:43",
             "reason": "AI:74.7% | Score:74.9/100"
@@ -709,6 +698,18 @@
             "profit_pct": -5.95,
             "entry_time": "2026-12-18 05:20:39",
             "exit_time": "2026-12-18 07:52:27",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "EGLDUSDT",
+            "entry_price": 2.51,
+            "exit_price": 2.419,
+            "invested_usdt": 23.77,
+            "returned_usdt": 22.8624,
+            "profit_usdt": -0.9076,
+            "profit_pct": -3.82,
+            "entry_time": "2026-12-18 07:52:41",
+            "exit_time": "2026-12-18 09:29:05",
             "reason": "STOP LOSS"
         }
     ],
