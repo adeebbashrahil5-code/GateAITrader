@@ -1,25 +1,14 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 22.8652,
+    "usdt_balance": 47.9146,
     "open_positions": {
-        "RAYUSDT": {
-            "entry_price": 1.224,
-            "highest_price": 1.2346,
-            "amount_coins": 20.926764705882356,
-            "invested_usdt": 25.64,
-            "take_profit": 1.27296,
-            "stop_loss": 1.1934,
-            "trailing_active": false,
-            "entry_time": "2026-12-17 21:44:51",
-            "reason": "AI:74.6% | Score:74.9/100"
-        },
         "MMTUSDT": {
             "entry_price": 0.1358,
-            "highest_price": 0.1373,
+            "highest_price": 0.1391,
             "amount_coins": 179.05493372606776,
             "invested_usdt": 24.34,
             "take_profit": 0.141232,
-            "stop_loss": 0.132405,
+            "stop_loss": 0.136479,
             "trailing_active": false,
             "entry_time": "2026-12-18 03:06:24",
             "reason": "AI:74.4% | Score:74.8/100"
@@ -37,12 +26,12 @@
         },
         "INITUSDT": {
             "entry_price": 0.24848,
-            "highest_price": 0.25589,
+            "highest_price": 0.2616,
             "amount_coins": 95.56596104314231,
             "invested_usdt": 23.77,
             "take_profit": 0.2584192,
-            "stop_loss": 0.2497224,
-            "trailing_active": false,
+            "stop_loss": 0.257676,
+            "trailing_active": true,
             "entry_time": "2026-12-18 07:52:43",
             "reason": "AI:74.7% | Score:74.9/100"
         }
@@ -711,6 +700,18 @@
             "entry_time": "2026-12-18 07:52:41",
             "exit_time": "2026-12-18 09:29:05",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "RAYUSDT",
+            "entry_price": 1.224,
+            "exit_price": 1.1982,
+            "invested_usdt": 25.64,
+            "returned_usdt": 25.0494,
+            "profit_usdt": -0.5906,
+            "profit_pct": -2.3,
+            "entry_time": "2026-12-17 21:44:51",
+            "exit_time": "2026-12-18 10:15:45",
+            "reason": "TIME STOP (STAGNANT)"
         }
     ],
     "saved_profits": 21.1489
