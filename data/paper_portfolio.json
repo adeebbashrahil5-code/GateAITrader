@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 24.1346,
+    "usdt_balance": 0.0046,
     "open_positions": {
         "SOXLBUSDT": {
             "entry_price": 42.44,
@@ -15,7 +15,7 @@
         },
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.02557,
+            "highest_price": 0.02559,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
@@ -26,18 +26,18 @@
         },
         "LISTAUSDT": {
             "entry_price": 0.1159,
-            "highest_price": 0.1198,
+            "highest_price": 0.1207,
             "amount_coins": 207.98852459016393,
             "invested_usdt": 24.13,
             "take_profit": 0.120536,
-            "stop_loss": 0.1164795,
-            "trailing_active": false,
+            "stop_loss": 0.1188895,
+            "trailing_active": true,
             "entry_time": "2026-12-18 12:14:13",
             "reason": "AI:94.8% | Score:70.9/100"
         },
         "FFUSDT": {
             "entry_price": 0.04733,
-            "highest_price": 0.04733,
+            "highest_price": 0.04801,
             "amount_coins": 509.52588210437364,
             "invested_usdt": 24.14,
             "take_profit": 0.0492232,
@@ -45,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-18 13:13:21",
             "reason": "AI:61.2% | Score:70.9/100"
+        },
+        "ZILUSDT": {
+            "entry_price": 0.000867,
+            "highest_price": 0.000867,
+            "amount_coins": 27803.771626297577,
+            "invested_usdt": 24.13,
+            "take_profit": 0.0009016800000000001,
+            "stop_loss": 0.0008453250000000001,
+            "trailing_active": false,
+            "entry_time": "2026-12-18 14:05:22",
+            "reason": "AI:76.0% | Score:75.3/100"
         }
     },
     "trade_history": [
