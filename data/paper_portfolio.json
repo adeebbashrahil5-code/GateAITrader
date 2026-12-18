@@ -1,18 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": -0.0039,
+    "usdt_balance": 0.0011,
     "open_positions": {
-        "NVDABUSDT": {
-            "entry_price": 137.59,
-            "highest_price": 137.59,
-            "amount_coins": 0.1836231557525983,
-            "invested_usdt": 25.29,
-            "take_profit": 143.0936,
-            "stop_loss": 134.15025,
-            "trailing_active": false,
-            "entry_time": "2026-12-17 21:08:30",
-            "reason": "AI:69.0% | Score:75.7/100"
-        },
         "RAYUSDT": {
             "entry_price": 1.224,
             "highest_price": 1.2346,
@@ -26,7 +15,7 @@
         },
         "MMTUSDT": {
             "entry_price": 0.1358,
-            "highest_price": 0.1358,
+            "highest_price": 0.1367,
             "amount_coins": 179.05493372606776,
             "invested_usdt": 24.34,
             "take_profit": 0.141232,
@@ -48,14 +37,25 @@
         },
         "MOVRUSDT": {
             "entry_price": 0.198,
-            "highest_price": 0.217,
+            "highest_price": 0.229,
             "amount_coins": 129.36545454545455,
             "invested_usdt": 25.64,
             "take_profit": 0.20592000000000002,
-            "stop_loss": 0.213745,
+            "stop_loss": 0.225565,
             "trailing_active": true,
             "entry_time": "2026-12-18 03:50:14",
             "reason": "AI:77.0% | Score:70.6/100"
+        },
+        "FRAXUSDT": {
+            "entry_price": 0.3539,
+            "highest_price": 0.3539,
+            "amount_coins": 69.24405199208817,
+            "invested_usdt": 24.53,
+            "take_profit": 0.368056,
+            "stop_loss": 0.3450525,
+            "trailing_active": false,
+            "entry_time": "2026-12-18 05:20:39",
+            "reason": "AI:66.9% | Score:72.6/100"
         }
     },
     "trade_history": [
@@ -662,6 +662,18 @@
             "entry_time": "2026-12-17 21:44:49",
             "exit_time": "2026-12-18 03:49:55",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "NVDABUSDT",
+            "entry_price": 137.59,
+            "exit_price": 133.75,
+            "invested_usdt": 25.29,
+            "returned_usdt": 24.535,
+            "profit_usdt": -0.755,
+            "profit_pct": -2.99,
+            "entry_time": "2026-12-17 21:08:30",
+            "exit_time": "2026-12-18 05:20:26",
+            "reason": "STOP LOSS"
         }
     ],
     "saved_profits": 19.3908
