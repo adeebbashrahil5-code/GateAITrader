@@ -48,7 +48,7 @@
         },
         "INITUSDT": {
             "entry_price": 0.24848,
-            "highest_price": 0.24848,
+            "highest_price": 0.25006,
             "amount_coins": 95.56596104314231,
             "invested_usdt": 23.77,
             "take_profit": 0.2584192,
