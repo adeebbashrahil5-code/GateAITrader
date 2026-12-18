@@ -13,17 +13,6 @@
             "entry_time": "2026-12-17 21:08:30",
             "reason": "AI:69.0% | Score:75.7/100"
         },
-        "NMRUSDT": {
-            "entry_price": 9.07,
-            "highest_price": 9.5,
-            "amount_coins": 2.824074972436604,
-            "invested_usdt": 25.64,
-            "take_profit": 9.4328,
-            "stop_loss": 9.3575,
-            "trailing_active": true,
-            "entry_time": "2026-12-17 21:44:49",
-            "reason": "AI:89.1% | Score:79.2/100"
-        },
         "RAYUSDT": {
             "entry_price": 1.224,
             "highest_price": 1.2346,
@@ -48,7 +37,7 @@
         },
         "BANKUSDT": {
             "entry_price": 0.0124,
-            "highest_price": 0.0124,
+            "highest_price": 0.0126,
             "amount_coins": 1960.9403225806452,
             "invested_usdt": 24.34,
             "take_profit": 0.012896,
@@ -56,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-18 03:06:25",
             "reason": "AI:72.7% | Score:74.3/100"
+        },
+        "MOVRUSDT": {
+            "entry_price": 0.198,
+            "highest_price": 0.198,
+            "amount_coins": 129.36545454545455,
+            "invested_usdt": 25.64,
+            "take_profit": 0.20592000000000002,
+            "stop_loss": 0.19305,
+            "trailing_active": false,
+            "entry_time": "2026-12-18 03:50:14",
+            "reason": "AI:77.0% | Score:70.6/100"
         }
     },
     "trade_history": [
@@ -650,7 +650,19 @@
             "entry_time": "2026-12-18 02:20:49",
             "exit_time": "2026-12-18 03:06:04",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "NMRUSDT",
+            "entry_price": 9.07,
+            "exit_price": 9.19,
+            "invested_usdt": 25.64,
+            "returned_usdt": 25.9273,
+            "profit_usdt": 0.2873,
+            "profit_pct": 1.12,
+            "entry_time": "2026-12-17 21:44:49",
+            "exit_time": "2026-12-18 03:49:55",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 19.1035
+    "saved_profits": 19.3908
 }
