@@ -4,12 +4,12 @@
     "open_positions": {
         "WLFIUSDT": {
             "entry_price": 0.0071,
-            "highest_price": 0.0073,
+            "highest_price": 0.0075,
             "amount_coins": 3244.639436619718,
             "invested_usdt": 23.06,
             "take_profit": 0.007384000000000001,
-            "stop_loss": 0.0071355,
-            "trailing_active": false,
+            "stop_loss": 0.0073875,
+            "trailing_active": true,
             "entry_time": "2026-12-19 11:13:58",
             "reason": "AI:64.7% | Score:71.9/100"
         }
