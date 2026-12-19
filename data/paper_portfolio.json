@@ -15,12 +15,12 @@
         },
         "MONUSDT": {
             "entry_price": 0.008763,
-            "highest_price": 0.009099,
+            "highest_price": 0.009196,
             "amount_coins": 2740.6093803491954,
             "invested_usdt": 24.04,
             "take_profit": 0.00911352,
-            "stop_loss": 0.00880681,
-            "trailing_active": false,
+            "stop_loss": 0.00905806,
+            "trailing_active": true,
             "entry_time": "2026-12-18 17:58:11",
             "reason": "AI:77.0% | Score:68.1/100"
         },
@@ -48,11 +48,11 @@
         },
         "MARSCOINUSDT": {
             "entry_price": 0.0407,
-            "highest_price": 0.0428,
+            "highest_price": 0.0434,
             "amount_coins": 592.2818181818182,
             "invested_usdt": 24.13,
             "take_profit": 0.042328000000000005,
-            "stop_loss": 0.042158,
+            "stop_loss": 0.042749,
             "trailing_active": true,
             "entry_time": "2026-12-18 23:55:37",
             "reason": "AI:68.5% | Score:73.0/100"
