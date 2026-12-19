@@ -1,5 +1,5 @@
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from scanner.market_scanner import scan_market
 from scanner.technical_analyzer import run_technical_scan
 from scanner.fundamental_analyzer import auto_analyze_pair
@@ -9,7 +9,7 @@ from trading.paper_trader import PaperTrader, MAX_OPEN_TRADES
 CHECK_INTERVAL_MINUTES = 15
 
 def run_bot_cycle(trader):
-    print(f"\n[CYCLE START] {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"\n[CYCLE START] {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S')} UTC")
 
     # 1. مراقبة الصفقات المفتوحة
     trader.check_positions()
@@ -17,7 +17,7 @@ def run_bot_cycle(trader):
     # 2. البحث عن فرص جديدة إذا توفر مكان في المحفظة
     open_count = len(trader.portfolio["open_positions"])
     if open_count < MAX_OPEN_TRADES:
-        candidates = scan_market(limit=25)
+        candidates = scan_market(limit=20)
         if candidates:
             tech_results = run_technical_scan(candidates)
 
@@ -36,7 +36,6 @@ def run_bot_cycle(trader):
                 if pair in trader.portfolio["open_positions"]:
                     continue
 
-                # تدريب الذكاء الاصطناعي على 600 شمعة للعملة وحساب احتمال الربح
                 ai_prob = predict_win_probability(pair)
                 fund_score = auto_analyze_pair(pair)
 
@@ -50,12 +49,12 @@ def run_bot_cycle(trader):
 
                 print(f" -> {pair} | Tech: {coin['tech_score']} | AI Prob: {ai_prob}% | Fund: {fund_score} | Final: {final_score}/100")
 
-                # يشترط موافقة الذكاء الاصطناعي (احتمال >= 55%) وتقييم نهائي >= 65
-                if ai_prob >= 60.0 and final_score >= 65.0:
+                # رفع معايير الدخول لتقليل الصفقات الخاسرة
+                if ai_prob >= 68.0 and final_score >= 72.0:
                     reason = f"AI:{ai_prob}% | Score:{final_score}/100"
                     trader.buy(pair, coin["price"], reason=reason)
                 else:
-                    print(f"    [SKIP] {pair} did not pass AI threshold.")
+                    print(f"    [SKIP] {pair} did not pass strict AI threshold.")
     else:
         print("[INFO] Portfolio full (5/5). Monitoring open positions...")
 
