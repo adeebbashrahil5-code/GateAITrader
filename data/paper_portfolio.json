@@ -4,25 +4,14 @@
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.0265,
+            "highest_price": 0.02705,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
-            "stop_loss": 0.02565765,
-            "trailing_active": false,
+            "stop_loss": 0.02664425,
+            "trailing_active": true,
             "entry_time": "2026-12-18 12:14:07",
             "reason": "AI:88.7% | Score:79.1/100"
-        },
-        "MMTUSDT": {
-            "entry_price": 0.1668,
-            "highest_price": 0.179,
-            "amount_coins": 140.74640287769785,
-            "invested_usdt": 23.5,
-            "take_profit": 0.17347200000000002,
-            "stop_loss": 0.176315,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 06:52:23",
-            "reason": "AI:92.7% | Score:80.3/100"
         },
         "APTUSDT": {
             "entry_price": 0.3769,
@@ -48,7 +37,7 @@
         },
         "FFUSDT": {
             "entry_price": 0.05277,
-            "highest_price": 0.05277,
+            "highest_price": 0.053,
             "amount_coins": 444.8834565093804,
             "invested_usdt": 23.5,
             "take_profit": 0.0548808,
@@ -56,6 +45,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 09:31:09",
             "reason": "AI:80.2% | Score:69.1/100"
+        },
+        "IQUSDT": {
+            "entry_price": 0.0007,
+            "highest_price": 0.0007,
+            "amount_coins": 33537.857142857145,
+            "invested_usdt": 23.5,
+            "take_profit": 0.000728,
+            "stop_loss": 0.0006825,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 10:10:40",
+            "reason": "AI:74.1% | Score:82.2/100"
         }
     },
     "trade_history": [
@@ -938,7 +938,19 @@
             "entry_time": "2026-12-19 07:40:40",
             "exit_time": "2026-12-19 09:30:40",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "MMTUSDT",
+            "entry_price": 0.1668,
+            "exit_price": 0.1754,
+            "invested_usdt": 23.5,
+            "returned_usdt": 24.6622,
+            "profit_usdt": 1.1622,
+            "profit_pct": 4.95,
+            "entry_time": "2026-12-19 06:52:23",
+            "exit_time": "2026-12-19 10:10:20",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 35.3792
+    "saved_profits": 36.5414
 }
