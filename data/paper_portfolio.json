@@ -1,14 +1,14 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0004,
+    "usdt_balance": -0.0042,
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.0272,
+            "highest_price": 0.02759,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
-            "stop_loss": 0.026792,
+            "stop_loss": 0.02717615,
             "trailing_active": true,
             "entry_time": "2026-12-18 12:14:07",
             "reason": "AI:88.7% | Score:79.1/100"
@@ -24,38 +24,38 @@
             "entry_time": "2026-12-19 06:52:30",
             "reason": "AI:75.0% | Score:75.0/100"
         },
-        "ALLOUSDT": {
-            "entry_price": 0.1721,
-            "highest_price": 0.1803,
-            "amount_coins": 136.3539221382917,
-            "invested_usdt": 23.49,
-            "take_profit": 0.178984,
-            "stop_loss": 0.1775955,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 08:20:17",
-            "reason": "AI:66.9% | Score:72.6/100"
-        },
         "FFUSDT": {
             "entry_price": 0.05277,
-            "highest_price": 0.05364,
+            "highest_price": 0.05491,
             "amount_coins": 444.8834565093804,
             "invested_usdt": 23.5,
             "take_profit": 0.0548808,
-            "stop_loss": 0.051450749999999996,
-            "trailing_active": false,
+            "stop_loss": 0.05408635,
+            "trailing_active": true,
             "entry_time": "2026-12-19 09:31:09",
             "reason": "AI:80.2% | Score:69.1/100"
         },
-        "IQUSDT": {
-            "entry_price": 0.0007,
-            "highest_price": 0.0007,
-            "amount_coins": 33537.857142857145,
-            "invested_usdt": 23.5,
-            "take_profit": 0.000728,
-            "stop_loss": 0.0006825,
+        "INITUSDT": {
+            "entry_price": 0.31883,
+            "highest_price": 0.31883,
+            "amount_coins": 72.22328513627951,
+            "invested_usdt": 23.05,
+            "take_profit": 0.3315832,
+            "stop_loss": 0.31085925,
             "trailing_active": false,
-            "entry_time": "2026-12-19 10:10:40",
-            "reason": "AI:74.1% | Score:82.2/100"
+            "entry_time": "2026-12-19 11:13:54",
+            "reason": "AI:93.6% | Score:80.6/100"
+        },
+        "WLFIUSDT": {
+            "entry_price": 0.0071,
+            "highest_price": 0.0071,
+            "amount_coins": 3244.639436619718,
+            "invested_usdt": 23.06,
+            "take_profit": 0.007384000000000001,
+            "stop_loss": 0.0069225,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 11:13:58",
+            "reason": "AI:64.7% | Score:71.9/100"
         }
     },
     "trade_history": [
@@ -950,7 +950,31 @@
             "entry_time": "2026-12-19 06:52:23",
             "exit_time": "2026-12-19 10:10:20",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "ALLOUSDT",
+            "entry_price": 0.1721,
+            "exit_price": 0.1772,
+            "invested_usdt": 23.49,
+            "returned_usdt": 24.1378,
+            "profit_usdt": 0.6478,
+            "profit_pct": 2.76,
+            "entry_time": "2026-12-19 08:20:17",
+            "exit_time": "2026-12-19 11:13:35",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "IQUSDT",
+            "entry_price": 0.0007,
+            "exit_price": 0.000675,
+            "invested_usdt": 23.5,
+            "returned_usdt": 22.6154,
+            "profit_usdt": -0.8846,
+            "profit_pct": -3.76,
+            "entry_time": "2026-12-19 10:10:40",
+            "exit_time": "2026-12-19 11:13:35",
+            "reason": "STOP LOSS"
         }
     ],
-    "saved_profits": 36.5414
+    "saved_profits": 37.1892
 }
