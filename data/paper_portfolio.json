@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 0.0018,
+    "usdt_balance": 46.9904,
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
@@ -13,49 +13,27 @@
             "entry_time": "2026-12-18 12:14:07",
             "reason": "AI:88.7% | Score:79.1/100"
         },
-        "MONUSDT": {
-            "entry_price": 0.008763,
-            "highest_price": 0.009311,
-            "amount_coins": 2740.6093803491954,
-            "invested_usdt": 24.04,
-            "take_profit": 0.00911352,
-            "stop_loss": 0.00917133,
-            "trailing_active": true,
-            "entry_time": "2026-12-18 17:58:11",
-            "reason": "AI:77.0% | Score:68.1/100"
-        },
-        "STXUSDT": {
-            "entry_price": 0.1965,
-            "highest_price": 0.2016,
-            "amount_coins": 118.35480916030535,
-            "invested_usdt": 23.28,
-            "take_profit": 0.20436,
-            "stop_loss": 0.1974825,
+        "MMTUSDT": {
+            "entry_price": 0.1668,
+            "highest_price": 0.1668,
+            "amount_coins": 140.74640287769785,
+            "invested_usdt": 23.5,
+            "take_profit": 0.17347200000000002,
+            "stop_loss": 0.16263,
             "trailing_active": false,
-            "entry_time": "2026-12-18 18:38:20",
-            "reason": "AI:63.5% | Score:71.6/100"
+            "entry_time": "2026-12-19 06:52:23",
+            "reason": "AI:92.7% | Score:80.3/100"
         },
-        "VIRTUALUSDT": {
-            "entry_price": 0.3217,
-            "highest_price": 0.331,
-            "amount_coins": 70.2746969225987,
-            "invested_usdt": 22.63,
-            "take_profit": 0.334568,
-            "stop_loss": 0.3233085,
+        "APTUSDT": {
+            "entry_price": 0.3769,
+            "highest_price": 0.3769,
+            "amount_coins": 62.26189970814539,
+            "invested_usdt": 23.49,
+            "take_profit": 0.39197600000000005,
+            "stop_loss": 0.3674775,
             "trailing_active": false,
-            "entry_time": "2026-12-19 04:19:41",
-            "reason": "AI:64.1% | Score:71.7/100"
-        },
-        "INITUSDT": {
-            "entry_price": 0.29319,
-            "highest_price": 0.32324,
-            "amount_coins": 82.2192776015553,
-            "invested_usdt": 24.13,
-            "take_profit": 0.3049176,
-            "stop_loss": 0.3183914,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 04:58:02",
-            "reason": "AI:88.7% | Score:86.6/100"
+            "entry_time": "2026-12-19 06:52:30",
+            "reason": "AI:75.0% | Score:75.0/100"
         }
     },
     "trade_history": [
@@ -878,7 +856,55 @@
             "entry_time": "2026-12-18 23:55:37",
             "exit_time": "2026-12-19 04:57:49",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "MONUSDT",
+            "entry_price": 0.008763,
+            "exit_price": 0.009099,
+            "invested_usdt": 24.04,
+            "returned_usdt": 24.9119,
+            "profit_usdt": 0.8719,
+            "profit_pct": 3.63,
+            "entry_time": "2026-12-18 17:58:11",
+            "exit_time": "2026-12-19 06:52:05",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "STXUSDT",
+            "entry_price": 0.1965,
+            "exit_price": 0.1979,
+            "invested_usdt": 23.28,
+            "returned_usdt": 23.399,
+            "profit_usdt": 0.119,
+            "profit_pct": 0.51,
+            "entry_time": "2026-12-18 18:38:20",
+            "exit_time": "2026-12-19 06:52:05",
+            "reason": "TIME STOP (STAGNANT)"
+        },
+        {
+            "pair": "VIRTUALUSDT",
+            "entry_price": 0.3217,
+            "exit_price": 0.3209,
+            "invested_usdt": 22.63,
+            "returned_usdt": 22.5286,
+            "profit_usdt": -0.1014,
+            "profit_pct": -0.45,
+            "entry_time": "2026-12-19 04:19:41",
+            "exit_time": "2026-12-19 06:52:05",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.29319,
+            "exit_price": 0.311,
+            "invested_usdt": 24.13,
+            "returned_usdt": 25.5446,
+            "profit_usdt": 1.4146,
+            "profit_pct": 5.86,
+            "entry_time": "2026-12-19 04:58:02",
+            "exit_time": "2026-12-19 06:52:05",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 32.4349
+    "saved_profits": 34.8404
 }
