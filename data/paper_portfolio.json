@@ -26,11 +26,11 @@
         },
         "MMTUSDT": {
             "entry_price": 0.2033,
-            "highest_price": 0.2033,
+            "highest_price": 0.2098,
             "amount_coins": 113.90467289719625,
             "invested_usdt": 23.18,
             "take_profit": 0.211432,
-            "stop_loss": 0.1982175,
+            "stop_loss": 0.2043165,
             "trailing_active": false,
             "entry_time": "2026-12-19 14:14:43",
             "reason": "AI:88.4% | Score:79.0/100"
