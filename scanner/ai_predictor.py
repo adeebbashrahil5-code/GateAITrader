@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 
-BINANCE_KLINES_URL = "https://binance.vision"
+BINANCE_KLINES_URL = "https://" + "data-api.binance.vision/api/v3/klines"
 PORTFOLIO_FILE = os.path.join("data", "paper_portfolio.json")
 
 def load_trade_history():
