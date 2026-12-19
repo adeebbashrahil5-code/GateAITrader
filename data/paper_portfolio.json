@@ -4,11 +4,11 @@
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.02759,
+            "highest_price": 0.0277,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
-            "stop_loss": 0.02717615,
+            "stop_loss": 0.0272845,
             "trailing_active": true,
             "entry_time": "2026-12-18 12:14:07",
             "reason": "AI:88.7% | Score:79.1/100"
@@ -26,11 +26,11 @@
         },
         "FFUSDT": {
             "entry_price": 0.05277,
-            "highest_price": 0.05491,
+            "highest_price": 0.05649,
             "amount_coins": 444.8834565093804,
             "invested_usdt": 23.5,
             "take_profit": 0.0548808,
-            "stop_loss": 0.05408635,
+            "stop_loss": 0.05564265,
             "trailing_active": true,
             "entry_time": "2026-12-19 09:31:09",
             "reason": "AI:80.2% | Score:69.1/100"
@@ -48,7 +48,7 @@
         },
         "WLFIUSDT": {
             "entry_price": 0.0071,
-            "highest_price": 0.0071,
+            "highest_price": 0.0072,
             "amount_coins": 3244.639436619718,
             "invested_usdt": 23.06,
             "take_profit": 0.007384000000000001,
