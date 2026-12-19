@@ -7,8 +7,8 @@ EXCLUDED_BASES = {
     "EUR", "EURI", "AEUR", "PAXG", "XAUT", "WBTC", "WETH", "STETH", "BNSOL"
 }
 
-def scan_market(limit=25, min_volume_usdt=1500000):
-    """يمسح أزواج USDT النشطة في Binance ويستبعد العملات المستقرة"""
+def scan_market(limit=20, min_volume_usdt=8000000):
+    """يمسح أزواج USDT ذات السيولة العالية في Binance ويتجنب العملات المتضخمة"""
     try:
         res = requests.get(BINANCE_TICKER_URL, timeout=15)
         res.raise_for_status()
@@ -32,7 +32,7 @@ def scan_market(limit=25, min_volume_usdt=1500000):
             change_pct = float(item.get("priceChangePercent", 0))
             last_price = float(item.get("lastPrice", 0))
 
-            if vol_usdt >= min_volume_usdt and last_price > 0 and change_pct > 0.5:
+            if vol_usdt >= min_volume_usdt and last_price > 0 and 1.5 <= change_pct <= 15.0:
                 candidates.append({
                     "pair": symbol,
                     "base": base,
@@ -43,5 +43,5 @@ def scan_market(limit=25, min_volume_usdt=1500000):
         except (ValueError, TypeError):
             continue
 
-    candidates.sort(key=lambda x: (x["change_pct"], x["vol_usdt"]), reverse=True)
+    candidates.sort(key=lambda x: (x["vol_usdt"], x["change_pct"]), reverse=True)
     return candidates[:limit]
