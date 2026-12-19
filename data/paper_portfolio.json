@@ -1,18 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 46.5974,
+    "usdt_balance": 92.7206,
     "open_positions": {
-        "FFUSDT": {
-            "entry_price": 0.05277,
-            "highest_price": 0.05649,
-            "amount_coins": 444.8834565093804,
-            "invested_usdt": 23.5,
-            "take_profit": 0.0548808,
-            "stop_loss": 0.05564265,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 09:31:09",
-            "reason": "AI:80.2% | Score:69.1/100"
-        },
         "WLFIUSDT": {
             "entry_price": 0.0071,
             "highest_price": 0.0072,
@@ -23,17 +12,6 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 11:13:58",
             "reason": "AI:64.7% | Score:71.9/100"
-        },
-        "STRKUSDT": {
-            "entry_price": 0.0476,
-            "highest_price": 0.0476,
-            "amount_coins": 489.0063025210084,
-            "invested_usdt": 23.3,
-            "take_profit": 0.049504000000000006,
-            "stop_loss": 0.04641,
-            "trailing_active": false,
-            "entry_time": "2026-12-19 13:07:37",
-            "reason": "AI:64.7% | Score:79.4/100"
         }
     },
     "trade_history": [
@@ -988,7 +966,31 @@
             "entry_time": "2026-12-19 11:13:54",
             "exit_time": "2026-12-19 13:07:18",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "FFUSDT",
+            "entry_price": 0.05277,
+            "exit_price": 0.05548,
+            "invested_usdt": 23.5,
+            "returned_usdt": 24.6575,
+            "profit_usdt": 1.1575,
+            "profit_pct": 4.93,
+            "entry_time": "2026-12-19 09:31:09",
+            "exit_time": "2026-12-19 13:44:02",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "STRKUSDT",
+            "entry_price": 0.0476,
+            "exit_price": 0.04631,
+            "invested_usdt": 23.3,
+            "returned_usdt": 22.6232,
+            "profit_usdt": -0.6768,
+            "profit_pct": -2.9,
+            "entry_time": "2026-12-19 13:07:37",
+            "exit_time": "2026-12-19 13:44:02",
+            "reason": "STOP LOSS"
         }
     ],
-    "saved_profits": 38.6251
+    "saved_profits": 39.7826
 }
