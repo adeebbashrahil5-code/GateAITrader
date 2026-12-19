@@ -1,14 +1,14 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 46.3606,
+    "usdt_balance": 68.1857,
     "open_positions": {
         "WLFIUSDT": {
             "entry_price": 0.0071,
-            "highest_price": 0.0072,
+            "highest_price": 0.0073,
             "amount_coins": 3244.639436619718,
             "invested_usdt": 23.06,
             "take_profit": 0.007384000000000001,
-            "stop_loss": 0.0069225,
+            "stop_loss": 0.0071355,
             "trailing_active": false,
             "entry_time": "2026-12-19 11:13:58",
             "reason": "AI:64.7% | Score:71.9/100"
@@ -23,17 +23,6 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 14:14:42",
             "reason": "AI:69.0% | Score:80.7/100"
-        },
-        "MMTUSDT": {
-            "entry_price": 0.2033,
-            "highest_price": 0.2098,
-            "amount_coins": 113.90467289719625,
-            "invested_usdt": 23.18,
-            "take_profit": 0.211432,
-            "stop_loss": 0.2043165,
-            "trailing_active": false,
-            "entry_time": "2026-12-19 14:14:43",
-            "reason": "AI:88.4% | Score:79.0/100"
         }
     },
     "trade_history": [
@@ -1011,6 +1000,18 @@
             "profit_pct": -2.9,
             "entry_time": "2026-12-19 13:07:37",
             "exit_time": "2026-12-19 13:44:02",
+            "reason": "STOP LOSS"
+        },
+        {
+            "pair": "MMTUSDT",
+            "entry_price": 0.2033,
+            "exit_price": 0.1918,
+            "invested_usdt": 23.18,
+            "returned_usdt": 21.8251,
+            "profit_usdt": -1.3549,
+            "profit_pct": -5.85,
+            "entry_time": "2026-12-19 14:14:43",
+            "exit_time": "2026-12-19 15:15:47",
             "reason": "STOP LOSS"
         }
     ],
