@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 92.7206,
+    "usdt_balance": 46.3606,
     "open_positions": {
         "WLFIUSDT": {
             "entry_price": 0.0071,
@@ -12,6 +12,28 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 11:13:58",
             "reason": "AI:64.7% | Score:71.9/100"
+        },
+        "BARDUSDT": {
+            "entry_price": 0.0829,
+            "highest_price": 0.0829,
+            "amount_coins": 279.3343787696019,
+            "invested_usdt": 23.18,
+            "take_profit": 0.086216,
+            "stop_loss": 0.0808275,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 14:14:42",
+            "reason": "AI:69.0% | Score:80.7/100"
+        },
+        "MMTUSDT": {
+            "entry_price": 0.2033,
+            "highest_price": 0.2033,
+            "amount_coins": 113.90467289719625,
+            "invested_usdt": 23.18,
+            "take_profit": 0.211432,
+            "stop_loss": 0.1982175,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 14:14:43",
+            "reason": "AI:88.4% | Score:79.0/100"
         }
     },
     "trade_history": [
