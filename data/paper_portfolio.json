@@ -4,7 +4,7 @@
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.02641,
+            "highest_price": 0.0265,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
@@ -15,18 +15,18 @@
         },
         "MMTUSDT": {
             "entry_price": 0.1668,
-            "highest_price": 0.1787,
+            "highest_price": 0.179,
             "amount_coins": 140.74640287769785,
             "invested_usdt": 23.5,
             "take_profit": 0.17347200000000002,
-            "stop_loss": 0.1760195,
+            "stop_loss": 0.176315,
             "trailing_active": true,
             "entry_time": "2026-12-19 06:52:23",
             "reason": "AI:92.7% | Score:80.3/100"
         },
         "APTUSDT": {
             "entry_price": 0.3769,
-            "highest_price": 0.3859,
+            "highest_price": 0.3877,
             "amount_coins": 62.26189970814539,
             "invested_usdt": 23.49,
             "take_profit": 0.39197600000000005,
@@ -35,27 +35,27 @@
             "entry_time": "2026-12-19 06:52:30",
             "reason": "AI:75.0% | Score:75.0/100"
         },
-        "EDENUSDT": {
-            "entry_price": 0.08087,
-            "highest_price": 0.08442,
-            "amount_coins": 290.2992457029801,
-            "invested_usdt": 23.5,
-            "take_profit": 0.0841048,
-            "stop_loss": 0.0831537,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 07:40:40",
-            "reason": "AI:87.0% | Score:71.1/100"
-        },
         "ALLOUSDT": {
             "entry_price": 0.1721,
-            "highest_price": 0.176,
+            "highest_price": 0.1802,
             "amount_coins": 136.3539221382917,
             "invested_usdt": 23.49,
             "take_profit": 0.178984,
-            "stop_loss": 0.1729605,
-            "trailing_active": false,
+            "stop_loss": 0.177497,
+            "trailing_active": true,
             "entry_time": "2026-12-19 08:20:17",
             "reason": "AI:66.9% | Score:72.6/100"
+        },
+        "FFUSDT": {
+            "entry_price": 0.05277,
+            "highest_price": 0.05277,
+            "amount_coins": 444.8834565093804,
+            "invested_usdt": 23.5,
+            "take_profit": 0.0548808,
+            "stop_loss": 0.051450749999999996,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 09:31:09",
+            "reason": "AI:80.2% | Score:69.1/100"
         }
     },
     "trade_history": [
@@ -926,7 +926,19 @@
             "entry_time": "2026-12-19 04:58:02",
             "exit_time": "2026-12-19 06:52:05",
             "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "EDENUSDT",
+            "entry_price": 0.08087,
+            "exit_price": 0.08289,
+            "invested_usdt": 23.5,
+            "returned_usdt": 24.0388,
+            "profit_usdt": 0.5388,
+            "profit_pct": 2.29,
+            "entry_time": "2026-12-19 07:40:40",
+            "exit_time": "2026-12-19 09:30:40",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 34.8404
+    "saved_profits": 35.3792
 }
