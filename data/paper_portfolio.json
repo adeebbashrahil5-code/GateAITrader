@@ -26,11 +26,11 @@
         },
         "STXUSDT": {
             "entry_price": 0.1965,
-            "highest_price": 0.1995,
+            "highest_price": 0.2016,
             "amount_coins": 118.35480916030535,
             "invested_usdt": 23.28,
             "take_profit": 0.20436,
-            "stop_loss": 0.1915875,
+            "stop_loss": 0.1974825,
             "trailing_active": false,
             "entry_time": "2026-12-18 18:38:20",
             "reason": "AI:63.5% | Score:71.6/100"
@@ -48,7 +48,7 @@
         },
         "MARSCOINUSDT": {
             "entry_price": 0.0407,
-            "highest_price": 0.0407,
+            "highest_price": 0.0415,
             "amount_coins": 592.2818181818182,
             "invested_usdt": 24.13,
             "take_profit": 0.042328000000000005,
