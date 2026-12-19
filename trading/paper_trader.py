@@ -1,19 +1,19 @@
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import requests
 
 DATA_FILE = os.path.join("data", "paper_portfolio.json")
 BINANCE_PRICE_URL = "https://" + "data-api.binance.vision/api/v3/ticker/price"
 
-INITIAL_BALANCE = 150.0     # رأس المال الوهمي الأساسي
+INITIAL_BALANCE = 150.0     # رأس المال الأساسي
 MAX_OPEN_TRADES = 5         # توزيع المحفظة على 5 عملات كحد أقصى
-FEE_RATE = 0.001            # عمولة Binance المخفضة (0.1%)
+FEE_RATE = 0.001            # عمولة Binance (0.1%)
 TAKE_PROFIT_PCT = 0.04      # نقطة تفعيل الوقف المتحرك (+4%)
 STOP_LOSS_PCT = 0.025       # وقف خسارة مرن (-2.5%)
 TRAILING_DROP_PCT = 0.015   # يبيع إذا ارتد السعر 1.5% من أعلى قمة بعد تفعيل الربح
 BREAKEVEN_TRIGGER = 0.02    # يرفع وقف الخسارة لنقطة الدخول بمجرد وصول الربح إلى +2%
-COOLDOWN_HOURS = 4          # منع إعادة شراء نفس العملة قبل مرور 4 ساعات من بيعها
+COOLDOWN_HOURS = 6          # منع إعادة شراء نفس العملة قبل مرور 6 ساعات من بيعها
 MAX_STAGNANT_HOURS = 12     # إغلاق الصفقة الراكدة تلقائياً بعد 12 ساعة
 
 class PaperTrader:
@@ -55,12 +55,12 @@ class PaperTrader:
             return {}
 
     def is_in_cooldown(self, pair):
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
         clean_pair = pair.replace("_", "")
         for trade in reversed(self.portfolio["trade_history"]):
             if trade.get("pair", "").replace("_", "") == clean_pair:
                 try:
-                    exit_dt = datetime.strptime(trade["exit_time"], "%Y-%m-%d %H:%M:%S")
+                    exit_dt = datetime.strptime(trade["exit_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                     if now - exit_dt < timedelta(hours=COOLDOWN_HOURS):
                         return True
                 except Exception:
@@ -99,7 +99,7 @@ class PaperTrader:
             "take_profit": price * (1 + TAKE_PROFIT_PCT),
             "stop_loss": price * (1 - STOP_LOSS_PCT),
             "trailing_active": False,
-            "entry_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "entry_time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "reason": reason
         }
         self.save_portfolio()
@@ -117,7 +117,7 @@ class PaperTrader:
 
         to_close = []
         updated = False
-        now = datetime.now()
+        now = datetime.now(timezone.utc)
 
         for pair, pos in self.portfolio["open_positions"].items():
             lookup_symbol = pair.replace("_", "")
@@ -152,7 +152,7 @@ class PaperTrader:
 
             is_stagnant = False
             try:
-                entry_dt = datetime.strptime(pos["entry_time"], "%Y-%m-%d %H:%M:%S")
+                entry_dt = datetime.strptime(pos["entry_time"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
                 if (now - entry_dt) >= timedelta(hours=MAX_STAGNANT_HOURS) and pnl_pct < 1.0:
                     is_stagnant = True
             except Exception:
@@ -182,6 +182,7 @@ class PaperTrader:
         profit_usdt = net_usdt - pos["invested_usdt"]
         profit_pct = (profit_usdt / pos["invested_usdt"]) * 100
 
+        # عزل الفائدة في الخزنة المستقلة وعدم المتاجرة بها
         if profit_usdt > 0:
             self.portfolio["saved_profits"] = round(self.portfolio["saved_profits"] + profit_usdt, 4)
             self.portfolio["usdt_balance"] = round(self.portfolio["usdt_balance"] + pos["invested_usdt"], 4)
@@ -197,7 +198,7 @@ class PaperTrader:
             "profit_usdt": round(profit_usdt, 4),
             "profit_pct": round(profit_pct, 2),
             "entry_time": pos["entry_time"],
-            "exit_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "exit_time": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
             "reason": reason
         })
         self.save_portfolio()
