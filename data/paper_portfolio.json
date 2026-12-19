@@ -1,29 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": -0.0042,
+    "usdt_balance": 46.5974,
     "open_positions": {
-        "KAVAUSDT": {
-            "entry_price": 0.02553,
-            "highest_price": 0.0277,
-            "amount_coins": 944.608695652174,
-            "invested_usdt": 24.14,
-            "take_profit": 0.0265512,
-            "stop_loss": 0.0272845,
-            "trailing_active": true,
-            "entry_time": "2026-12-18 12:14:07",
-            "reason": "AI:88.7% | Score:79.1/100"
-        },
-        "APTUSDT": {
-            "entry_price": 0.3769,
-            "highest_price": 0.3877,
-            "amount_coins": 62.26189970814539,
-            "invested_usdt": 23.49,
-            "take_profit": 0.39197600000000005,
-            "stop_loss": 0.3787845,
-            "trailing_active": false,
-            "entry_time": "2026-12-19 06:52:30",
-            "reason": "AI:75.0% | Score:75.0/100"
-        },
         "FFUSDT": {
             "entry_price": 0.05277,
             "highest_price": 0.05649,
@@ -35,17 +13,6 @@
             "entry_time": "2026-12-19 09:31:09",
             "reason": "AI:80.2% | Score:69.1/100"
         },
-        "INITUSDT": {
-            "entry_price": 0.31883,
-            "highest_price": 0.32627,
-            "amount_coins": 72.22328513627951,
-            "invested_usdt": 23.05,
-            "take_profit": 0.3315832,
-            "stop_loss": 0.32042415,
-            "trailing_active": false,
-            "entry_time": "2026-12-19 11:13:54",
-            "reason": "AI:93.6% | Score:80.6/100"
-        },
         "WLFIUSDT": {
             "entry_price": 0.0071,
             "highest_price": 0.0072,
@@ -56,6 +23,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 11:13:58",
             "reason": "AI:64.7% | Score:71.9/100"
+        },
+        "STRKUSDT": {
+            "entry_price": 0.0476,
+            "highest_price": 0.0476,
+            "amount_coins": 489.0063025210084,
+            "invested_usdt": 23.3,
+            "take_profit": 0.049504000000000006,
+            "stop_loss": 0.04641,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 13:07:37",
+            "reason": "AI:64.7% | Score:79.4/100"
         }
     },
     "trade_history": [
@@ -974,7 +952,43 @@
             "entry_time": "2026-12-19 10:10:40",
             "exit_time": "2026-12-19 11:13:35",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "KAVAUSDT",
+            "entry_price": 0.02553,
+            "exit_price": 0.02708,
+            "invested_usdt": 24.14,
+            "returned_usdt": 25.5544,
+            "profit_usdt": 1.4144,
+            "profit_pct": 5.86,
+            "entry_time": "2026-12-18 12:14:07",
+            "exit_time": "2026-12-19 13:07:18",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "APTUSDT",
+            "entry_price": 0.3769,
+            "exit_price": 0.378,
+            "invested_usdt": 23.49,
+            "returned_usdt": 23.5115,
+            "profit_usdt": 0.0215,
+            "profit_pct": 0.09,
+            "entry_time": "2026-12-19 06:52:30",
+            "exit_time": "2026-12-19 13:07:18",
+            "reason": "TRAILING PROFIT"
+        },
+        {
+            "pair": "INITUSDT",
+            "entry_price": 0.31883,
+            "exit_price": 0.30868,
+            "invested_usdt": 23.05,
+            "returned_usdt": 22.2716,
+            "profit_usdt": -0.7784,
+            "profit_pct": -3.38,
+            "entry_time": "2026-12-19 11:13:54",
+            "exit_time": "2026-12-19 13:07:18",
+            "reason": "STOP LOSS"
         }
     ],
-    "saved_profits": 37.1892
+    "saved_profits": 38.6251
 }
