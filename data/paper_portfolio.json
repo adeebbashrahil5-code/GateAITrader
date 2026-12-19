@@ -4,7 +4,7 @@
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
-            "highest_price": 0.0264,
+            "highest_price": 0.02641,
             "amount_coins": 944.608695652174,
             "invested_usdt": 24.14,
             "take_profit": 0.0265512,
@@ -26,33 +26,33 @@
         },
         "APTUSDT": {
             "entry_price": 0.3769,
-            "highest_price": 0.3822,
+            "highest_price": 0.3859,
             "amount_coins": 62.26189970814539,
             "invested_usdt": 23.49,
             "take_profit": 0.39197600000000005,
-            "stop_loss": 0.3674775,
+            "stop_loss": 0.3787845,
             "trailing_active": false,
             "entry_time": "2026-12-19 06:52:30",
             "reason": "AI:75.0% | Score:75.0/100"
         },
         "EDENUSDT": {
             "entry_price": 0.08087,
-            "highest_price": 0.08087,
+            "highest_price": 0.08442,
             "amount_coins": 290.2992457029801,
             "invested_usdt": 23.5,
             "take_profit": 0.0841048,
-            "stop_loss": 0.07884825,
-            "trailing_active": false,
+            "stop_loss": 0.0831537,
+            "trailing_active": true,
             "entry_time": "2026-12-19 07:40:40",
             "reason": "AI:87.0% | Score:71.1/100"
         },
         "ALLOUSDT": {
             "entry_price": 0.1721,
-            "highest_price": 0.1721,
+            "highest_price": 0.176,
             "amount_coins": 136.3539221382917,
             "invested_usdt": 23.49,
             "take_profit": 0.178984,
-            "stop_loss": 0.1677975,
+            "stop_loss": 0.1729605,
             "trailing_active": false,
             "entry_time": "2026-12-19 08:20:17",
             "reason": "AI:66.9% | Score:72.6/100"
