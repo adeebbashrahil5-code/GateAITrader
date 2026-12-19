@@ -1,19 +1,7 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 90.6775,
-    "open_positions": {
-        "WLFIUSDT": {
-            "entry_price": 0.0071,
-            "highest_price": 0.0075,
-            "amount_coins": 3244.639436619718,
-            "invested_usdt": 23.06,
-            "take_profit": 0.007384000000000001,
-            "stop_loss": 0.0073875,
-            "trailing_active": true,
-            "entry_time": "2026-12-19 11:13:58",
-            "reason": "AI:64.7% | Score:71.9/100"
-        }
-    },
+    "usdt_balance": 113.7375,
+    "open_positions": {},
     "trade_history": [
         {
             "pair": "EDEN_USDT",
@@ -1014,7 +1002,19 @@
             "entry_time": "2026-12-19 14:14:42",
             "exit_time": "2026-12-19 15:48:16",
             "reason": "STOP LOSS"
+        },
+        {
+            "pair": "WLFIUSDT",
+            "entry_price": 0.0071,
+            "exit_price": 0.0072,
+            "invested_usdt": 23.06,
+            "returned_usdt": 23.338,
+            "profit_usdt": 0.278,
+            "profit_pct": 1.21,
+            "entry_time": "2026-12-19 11:13:58",
+            "exit_time": "2026-12-19 16:54:55",
+            "reason": "TRAILING PROFIT"
         }
     ],
-    "saved_profits": 39.7826
+    "saved_profits": 40.0606
 }
