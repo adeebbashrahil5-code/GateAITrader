@@ -1,6 +1,6 @@
 {
     "initial_balance": 150.0,
-    "usdt_balance": 46.9904,
+    "usdt_balance": 23.4904,
     "open_positions": {
         "KAVAUSDT": {
             "entry_price": 0.02553,
@@ -15,7 +15,7 @@
         },
         "MMTUSDT": {
             "entry_price": 0.1668,
-            "highest_price": 0.1668,
+            "highest_price": 0.1696,
             "amount_coins": 140.74640287769785,
             "invested_usdt": 23.5,
             "take_profit": 0.17347200000000002,
@@ -26,7 +26,7 @@
         },
         "APTUSDT": {
             "entry_price": 0.3769,
-            "highest_price": 0.3769,
+            "highest_price": 0.3775,
             "amount_coins": 62.26189970814539,
             "invested_usdt": 23.49,
             "take_profit": 0.39197600000000005,
@@ -34,6 +34,17 @@
             "trailing_active": false,
             "entry_time": "2026-12-19 06:52:30",
             "reason": "AI:75.0% | Score:75.0/100"
+        },
+        "EDENUSDT": {
+            "entry_price": 0.08087,
+            "highest_price": 0.08087,
+            "amount_coins": 290.2992457029801,
+            "invested_usdt": 23.5,
+            "take_profit": 0.0841048,
+            "stop_loss": 0.07884825,
+            "trailing_active": false,
+            "entry_time": "2026-12-19 07:40:40",
+            "reason": "AI:87.0% | Score:71.1/100"
         }
     },
     "trade_history": [
