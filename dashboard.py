@@ -41,7 +41,7 @@ def get_live_prices():
     except Exception:
         return {}
 
-st.title("🤖 لوحة تحكم بوت التداول الذكي — Binance AI")
+st.title("🤖اعداد اديب باشراحيل  — Binance AI")
 st.caption("متابعة حية للمحفظة، الوقف المتحرك، وخزينة الأرباح المعزولة")
 
 if st.button("🔄 تحديث الأسعار والبيانات الآن"):

@@ -1,9 +1,12 @@
 import json
 import math
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from binance.client import Client
 from binance.exceptions import BinanceAPIException
+
+
 
 DATA_FILE = os.path.join("data", "paper_portfolio.json")
 
@@ -27,6 +30,7 @@ class BinanceLiveTrader:
             raise ValueError("Missing BINANCE_API_KEY or BINANCE_SECRET_KEY in environment variables.")
 
         self.client = Client(api_key, secret_key)
+        self.client.timestamp_offset = self.client.get_server_time()['serverTime'] - int(time.time() * 1000)
         self.symbol_filters = {}
         self.portfolio = self.load_portfolio()
         self.sync_usdt_balance()
