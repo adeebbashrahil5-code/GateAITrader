@@ -4,7 +4,7 @@ from scanner.market_scanner import scan_market
 from scanner.technical_analyzer import run_technical_scan
 from scanner.fundamental_analyzer import auto_analyze_pair
 from scanner.ai_predictor import predict_win_probability
-from trading.paper_trader import PaperTrader, MAX_OPEN_TRADES
+from trading.binance_trader import BinanceLiveTrader, MAX_OPEN_TRADES
 
 CHECK_INTERVAL_MINUTES = 15
 
@@ -56,15 +56,15 @@ def run_bot_cycle(trader):
                 else:
                     print(f"    [SKIP] {pair} did not pass strict AI threshold.")
     else:
-        print("[INFO] Portfolio full (5/5). Monitoring open positions...")
+        print(f"[INFO] Portfolio full ({MAX_OPEN_TRADES}/{MAX_OPEN_TRADES}). Monitoring open positions...")
 
     trader.print_summary()
 
 if __name__ == "__main__":
     print("========================================")
-    print(" GATE AI TRADER - ML POWERED BOT")
+    print(" BINANCE LIVE AI TRADER - ML POWERED")
     print("========================================")
-    trader = PaperTrader()
+    trader = BinanceLiveTrader()
 
     while True:
         try:
