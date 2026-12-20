@@ -56,13 +56,12 @@ if not portfolio:
 
 live_prices = get_live_prices()
 
-initial_balance = float(portfolio.get("initial_balance", 150.0))
+initial_balance = float(portfolio.get("initial_balance", 0.0))
 usdt_balance = max(0.0, float(portfolio.get("usdt_balance", 0.0)))
 saved_profits = float(portfolio.get("saved_profits", 0.0))
 open_positions = portfolio.get("open_positions", {})
 trade_history = portfolio.get("trade_history", [])
 
-# حساب قيمة الصفقات المفتوحة والأرباح العائمة
 open_value = 0.0
 open_rows = []
 
@@ -96,16 +95,14 @@ for symbol, pos in open_positions.items():
         "تقييم الذكاء": reason
     })
 
-total_equity = usdt_balance + open_value
-net_total_pnl = total_equity - initial_balance
+total_equity = usdt_balance + open_value + saved_profits
+net_total_pnl = (total_equity - initial_balance) if initial_balance > 0 else 0.0
 net_total_pct = (net_total_pnl / initial_balance * 100) if initial_balance > 0 else 0.0
 
-# حساب إحصائيات السجل
 total_trades = len(trade_history)
 winning_trades = sum(1 for t in trade_history if float(t.get("profit_usdt", 0)) > 0)
 win_rate = (winning_trades / total_trades * 100) if total_trades > 0 else 0.0
 
-# البطاقات الرئيسية
 col1, col2, col3, col4, col5 = st.columns(5)
 col1.metric("رأس المال الأساسي", f"${initial_balance:.2f}")
 col2.metric("إجمالي المحفظة الحالية", f"${total_equity:.2f}", f"{net_total_pnl:+.2f}$ ({net_total_pct:+.2f}%)")
@@ -115,8 +112,7 @@ col5.metric("نسبة الصفقات الرابحة", f"{win_rate:.1f}%", f"{win
 
 st.divider()
 
-# الصفقات المفتوحة حالياً
-st.subheader(f"📊 الصفقات المفتوحة حالياً ({len(open_rows)} / 5)")
+st.subheader(f"📊 الصفقات المفتوحة حالياً ({len(open_rows)} / 4)")
 if open_rows:
     df_open = pd.DataFrame(open_rows)
     st.dataframe(df_open, use_container_width=True, hide_index=True)
@@ -125,7 +121,6 @@ else:
 
 st.divider()
 
-# الرسم البياني وسجل الصفقات المغلقة
 st.subheader("📈 منحنى نمو الأرباح وسجل الصفقات المغلقة")
 
 if trade_history:
