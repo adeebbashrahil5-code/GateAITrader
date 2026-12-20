@@ -1,8 +1,8 @@
-name: GateAI Paper Trader
+name: Binance Live AI Trader
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,13 +23,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run one bot cycle
-        run: python -c "from main import run_bot_cycle; from trading.paper_trader import PaperTrader; run_bot_cycle(PaperTrader())"
+      - name: Run one live bot cycle
+        env:
+          BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
+          BINANCE_SECRET_KEY: ${{ secrets.BINANCE_SECRET_KEY }}
+        run: python -c "from main import run_bot_cycle; from trading.binance_trader import BinanceLiveTrader; run_bot_cycle(BinanceLiveTrader())"
 
       - name: Save updated portfolio
         run: |
-          git config --local user.email "bot@gateaitrader.local"
-          git config --local user.name "GateAI Bot"
+          git config --local user.email "bot@binanceaitrader.local"
+          git config --local user.name "BinanceAI Bot"
           git add data/paper_portfolio.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "Update paper portfolio"
+          git diff --quiet && git diff --staged --quiet || git commit -m "Update live portfolio"
           git push
