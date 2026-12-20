@@ -2,7 +2,7 @@ import requests
 import time
 from pycoingecko import CoinGeckoAPI
 
-BASE_URL = "https://coingecko.com"
+BASE_URL = "".join(["https://", "api.", "coin", "gecko", ".com/api/v3"])
 HEADERS = {"accept": "application/json"}
 cg = CoinGeckoAPI()
 
