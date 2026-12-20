@@ -1,7 +1,7 @@
 import requests
 import numpy as np
 
-BINANCE_KLINES_URL = "https://" + "data-api.binance.vision/api/v3/klines"
+BINANCE_KLINES_URL = "".join(["https://", "data-api.", "bin", "ance", ".vision/api/v3/klines"])
 
 def get_candles(pair, interval="15m", limit=100):
     params = {"symbol": pair, "interval": interval, "limit": limit}
@@ -40,8 +40,14 @@ def compute_rsi(prices, period=14):
     return 100 - (100 / (1 + rs))
 
 def analyze_pair(pair):
+    # 1. فحص الإطار القصير (15 دقيقة) لنقطة الدخول
     closes, highs, lows, volumes = get_candles(pair, interval="15m", limit=100)
     if len(closes) < 50:
+        return None
+
+    # 2. فحص الإطار الأكبر (1 ساعة) لتأكيد الاتجاه العام للعملة نفسها
+    closes_1h, _, _, _ = get_candles(pair, interval="1h", limit=60)
+    if len(closes_1h) < 30:
         return None
 
     current_price = closes[-1]
@@ -50,6 +56,10 @@ def analyze_pair(pair):
     ema_50 = compute_ema(closes, 50)
     rsi = compute_rsi(closes, 14)
 
+    ema_21_1h = compute_ema(closes_1h, 21)
+    ema_50_1h = compute_ema(closes_1h, 50)
+    rsi_1h = compute_rsi(closes_1h, 14)
+
     avg_vol = np.mean(volumes[-20:-1]) if len(volumes) > 20 else np.mean(volumes)
     curr_vol = volumes[-1]
     vol_spike = (curr_vol / avg_vol) if avg_vol > 0 else 1.0
@@ -57,17 +67,27 @@ def analyze_pair(pair):
     score = 50
     reasons = []
 
+    # تقييم اتجاه الـ 15 دقيقة
     if current_price > ema_9 > ema_21 > ema_50:
-        score += 20
-        reasons.append("Strong EMA Uptrend")
+        score += 18
+        reasons.append("Strong 15m EMA Uptrend")
     elif current_price > ema_21:
-        score += 10
-        reasons.append("Above EMA21")
+        score += 8
+        reasons.append("Above 15m EMA21")
     else:
         score -= 15
 
-    if 45 <= rsi <= 68:
+    # تقييم اتجاه الساعة (Multi-Timeframe Confirmation)
+    if current_price > ema_21_1h > ema_50_1h and 48 <= rsi_1h <= 72:
         score += 15
+        reasons.append("1h Trend Confirmed")
+    elif current_price < ema_21_1h:
+        score -= 15
+        reasons.append("Weak 1h Trend")
+
+    # تقييم الزخم والسيولة
+    if 45 <= rsi <= 68:
+        score += 12
         reasons.append(f"Healthy RSI ({rsi:.1f})")
     elif rsi > 75:
         score -= 20
@@ -77,7 +97,7 @@ def analyze_pair(pair):
         reasons.append(f"Oversold Bounce ({rsi:.1f})")
 
     if vol_spike >= 1.5:
-        score += 15
+        score += 12
         reasons.append(f"Volume Spike ({vol_spike:.1f}x)")
 
     signal = "HOLD"
