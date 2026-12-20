@@ -26,8 +26,7 @@ class BinanceLiveTrader:
         if not api_key or not secret_key:
             raise ValueError("Missing BINANCE_API_KEY or BINANCE_SECRET_KEY in environment variables.")
 
-        self.client = Client(api_key, secret_key, ping=False)
-        self.client.API_URL = "".join(["https://", "api4.", "bin", "ance", ".com/api"])
+        self.client = Client(api_key, secret_key)
         self.symbol_filters = {}
         self.portfolio = self.load_portfolio()
         self.sync_usdt_balance()
